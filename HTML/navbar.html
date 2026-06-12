@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub-style Vertical Nav</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    display: flex;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f6f8fa;
+    color: #1f2328;
+  }
+
+  .sidebar {
+    width: 56px;
+    background: #ffffff;
+    border-right: 1px solid #d0d7de;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 4px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+  }
+
+  .nav-logo {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    color: #1f2328;
+  }
+
+  .nav-logo svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+
+  .nav-item {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #656d76;
+    cursor: pointer;
+    position: relative;
+    text-decoration: none;
+    transition: background 0.12s, color 0.12s;
+  }
+
+  .nav-item:hover {
+    background: #f6f8fa;
+    color: #1f2328;
+  }
+
+  .nav-item.active {
+    background: #f6f8fa;
+    color: #1f2328;
+  }
+
+  .nav-item i {
+    font-size: 20px;
+  }
+
+  .tooltip {
+    position: absolute;
+    left: 52px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #1f2328;
+    color: #ffffff;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.1s;
+    z-index: 100;
+  }
+
+  .tooltip::before {
+    content: '';
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 5px solid transparent;
+    border-right-color: #1f2328;
+  }
+
+  .nav-item:hover .tooltip {
+    opacity: 1;
+  }
+
+  .badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    background: #3fb950;
+    border-radius: 50%;
+    border: 1.5px solid #ffffff;
+  }
+
+  .divider {
+    width: 24px;
+    height: 1px;
+    background: #d0d7de;
+    margin: 4px 0;
+  }
+
+  .spacer {
+    flex: 1;
+  }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ddf4ff;
+    border: 1px solid #54aeff66;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: #0969da;
+    cursor: pointer;
+  }
+
+  .main {
+    margin-left: 56px;
+    padding: 32px;
+  }
+
+  .main h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .main p {
+    font-size: 14px;
+    color: #656d76;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<nav class="sidebar" aria-label="Main navigation">
+  <!-- Logo -->
+  <div class="nav-logo" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+  </div>
+
+  <a class="nav-item active" href="#" aria-label="Home">
+    <i class="ti ti-home" aria-hidden="true"></i>
+    <span class="tooltip">Home</span>
+  </a>
+
+  <a class="nav-item" href="#" aria-label="Pull requests">
+    <i class="ti ti-git-pull-request" aria-hidden="true"></i>
+    <span class="tooltip">Pull requests</span>
+    <span class="badge" aria-label="New activity"></span>
+  </a>
+
+  <a class="nav-item" href="#" aria-label="Issues">
+    <i class="ti ti-circle-dot" aria-hidden="true"></i>
+    <span class="tooltip">Issues</span>
+  </a>
+
+  <a class="nav-item" href="#" aria-label="Codespaces">
+    <i class="ti ti-book" aria-hidden="true"></i>
+    <span class="tooltip">Codespaces</span>
+  </a>
+
+  <a class="nav-item" href="#" aria-label="Marketplace">
+    <i class="ti ti-speakerphone" aria-hidden="true"></i>
+    <span class="tooltip">Marketplace</span>
+  </a>
+
+  <a class="nav-item" href="#" aria-label="Explore">
+    <i class="ti ti-compass" aria-hidden="true"></i>
+    <span class="tooltip">Explore</span>
+  </a>
+
+  <div class="divider" role="separator"></div>
+
+  <a class="nav-item" href="#" aria-label="Notifications">
+    <i class="ti ti-bell" aria-hidden="true"></i>
+    <span class="tooltip">Notifications</span>
+  </a>
+
+  <div class="spacer"></div>
+
+  <a class="nav-item" href="#" aria-label="Create new">
+    <i class="ti ti-plus" aria-hidden="true"></i>
+    <span class="tooltip">Create new</span>
+  </a>
+
+  <a class="nav-item" href="#" aria-label="Settings">
+    <i class="ti ti-settings" aria-hidden="true"></i>
+    <span class="tooltip">Settings</span>
+  </a>
+
+  <a class="nav-item" href="#" aria-label="Your profile">
+    <div class="avatar">YO</div>
+    <span class="tooltip">Your profile</span>
+  </a>
+</nav>
+
+<main class="main">
+  <h2>Page content goes here</h2>
+  <p>The sidebar is fixed to the left. Hover over the icons to see tooltips.</p>
+</main>
+
+</body>
+</html>

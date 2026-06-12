@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181c27;
+      --surface2: #1e2333;
+      --border: #252d40;
+      --text: #e2e8f0;
+      --dim: #64748b;
+      --tag: #7dd3fc;
+      --attr: #86efac;
+      --val: #fda4af;
+      --str: #fcd34d;
+      --com: #3d4f6b;
+      --accent: #4ade80;
+      --accent2: #38bdf8;
+      --accent3: #f472b6;
+      --cat-color: #4ade80;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      gap: 1rem;
+    }
+    .topbar h1 { font-size: 1rem; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; }
+    .topbar h1 span { color: var(--dim); font-weight: 400; }
+    .topbar-right { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+    .pill {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      color: var(--dim);
+      text-decoration: none;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .pill:hover { color: var(--accent); border-color: var(--accent); }
+    .btn-print {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.9rem;
+      border-radius: 6px;
+      border: none;
+      background: var(--accent);
+      color: #0f1117;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #22c55e; }
+
+    /* LAYOUT */
+    .wrap { max-width: 1300px; margin: 0 auto; padding: 1.5rem 2rem 4rem; }
+
+    /* CATEGORY HEADER */
+    .cat {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 2.5rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .cat:first-of-type { margin-top: 0; }
+    .cat-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      min-width: 2rem;
+      text-align: center;
+    }
+    .cat h2 { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
+    .cat-desc { font-size: 0.78rem; color: var(--dim); margin-left: auto; }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--surface);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: background 0.1s;
+    }
+    .card:hover { background: var(--surface2); }
+
+    .card-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .card-desc {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    /* CODE BLOCK */
+    .code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      line-height: 1.65;
+      background: #0d1117;
+      border-radius: 5px;
+      padding: 0.6rem 0.8rem;
+      overflow-x: auto;
+      white-space: pre;
+      margin-top: 0.2rem;
+      border: 1px solid var(--border);
+    }
+    /* syntax colors */
+    .t  { color: var(--tag); }
+    .a  { color: var(--attr); }
+    .v  { color: var(--val); }
+    .s  { color: var(--str); }
+    .c  { color: var(--com); }
+    .tx { color: var(--text); }
+    .w  { color: #c4b5fd; }  /* keyword */
+
+    /* ATTRIBUTE TABLE */
+    .attr-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      margin-top: 0.3rem;
+    }
+    .attr-table td {
+      padding: 0.25rem 0.5rem;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+    .attr-table tr:last-child td { border-bottom: none; }
+    .attr-table td:first-child { color: var(--attr); width: 40%; }
+    .attr-table td:last-child { color: var(--dim); font-family: 'Sora', sans-serif; font-size: 0.72rem; }
+
+    /* PRINT */
+    @media print {
+      @page { margin: 1cm; size: A4; }
+      .topbar { position: static; }
+      .btn-print, .pill { display: none; }
+      body { background: white; color: #1e293b; font-size: 11px; }
+      .card { background: white; border: none; }
+      .grid { background: #e2e8f0; }
+      .code { background: #f8fafc; color: #1e293b; border-color: #e2e8f0; }
+      .t { color: #1d4ed8; }
+      .a { color: #15803d; }
+      .v { color: #b91c1c; }
+      .s { color: #92400e; }
+      .c { color: #94a3b8; }
+      .w { color: #7c3aed; }
+      .cat-num { background: #dbeafe; color: #1d4ed8; }
+      .cat { border-color: #e2e8f0; }
+      .card-desc { color: #475569; }
+      .card-label { color: #94a3b8; }
+      .attr-table td:first-child { color: #15803d; }
+      .attr-table td:last-child { color: #64748b; }
+      .attr-table td { border-color: #e2e8f0; }
+      .grid { border-color: #e2e8f0; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <h1>HTML Reference <span>· Professional Web Apps</span></h1>
+  <div class="topbar-right">
+    <a class="pill" href="#structure">Structure</a>
+    <a class="pill" href="#text">Text</a>
+    <a class="pill" href="#lists">Lists</a>
+    <a class="pill" href="#links">Links</a>
+    <a class="pill" href="#media">Media</a>
+    <a class="pill" href="#tables">Tables</a>
+    <a class="pill" href="#forms">Forms</a>
+    <a class="pill" href="#layout">Layout</a>
+    <a class="pill" href="#interactive">Interactive</a>
+    <a class="pill" href="#semantic">Semantic</a>
+    <a class="pill" href="#inline">Inline</a>
+    <a class="pill" href="#head">Head</a>
+    <button class="btn-print" onclick="window.print()">⬇ PDF</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ══════════════ 01 PAGE STRUCTURE -->
+  <div class="cat" id="structure">
+    <span class="cat-num">01</span>
+    <h2>Page Structure</h2>
+    <span class="cat-desc">The skeleton — write once per page</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Full Page Skeleton</div>
+      <div class="card-desc">Every HTML file starts with exactly this structure.</div>
+      <div class="code"><span class="t">&lt;!DOCTYPE html&gt;</span>
+<span class="t">&lt;html</span> <span class="a">lang</span>=<span class="v">"en"</span><span class="t">&gt;</span>
+  <span class="t">&lt;head&gt;</span>
+    <span class="t">&lt;meta</span> <span class="a">charset</span>=<span class="v">"UTF-8"</span><span class="t">&gt;</span>
+    <span class="t">&lt;meta</span> <span class="a">name</span>=<span class="v">"viewport"</span>
+          <span class="a">content</span>=<span class="v">"width=device-width,
+                   initial-scale=1.0"</span><span class="t">&gt;</span>
+    <span class="t">&lt;title&gt;</span>Page Title<span class="t">&lt;/title&gt;</span>
+  <span class="t">&lt;/head&gt;</span>
+  <span class="t">&lt;body&gt;</span>
+    <span class="c">&lt;!-- all visible content goes here --&gt;</span>
+  <span class="t">&lt;/body&gt;</span>
+<span class="t">&lt;/html&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Typical Body Layout</div>
+      <div class="card-desc">Standard semantic page skeleton used in professional apps.</div>
+      <div class="code"><span class="t">&lt;body&gt;</span>
+  <span class="t">&lt;header&gt;</span>
+    <span class="t">&lt;nav&gt;</span>...<span class="t">&lt;/nav&gt;</span>
+  <span class="t">&lt;/header&gt;</span>
+
+  <span class="t">&lt;main&gt;</span>
+    <span class="t">&lt;section&gt;</span>...<span class="t">&lt;/section&gt;</span>
+    <span class="t">&lt;aside&gt;</span>...<span class="t">&lt;/aside&gt;</span>
+  <span class="t">&lt;/main&gt;</span>
+
+  <span class="t">&lt;footer&gt;</span>...<span class="t">&lt;/footer&gt;</span>
+<span class="t">&lt;/body&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Comments</div>
+      <div class="card-desc">Browser ignores these. Use for notes to yourself or teammates.</div>
+      <div class="code"><span class="c">&lt;!-- Single line comment --&gt;</span>
+
+<span class="c">&lt;!--
+  Multi-line comment.
+  Nothing here renders.
+--&gt;</span>
+
+<span class="c">&lt;!-- TODO: add pagination here --&gt;</span>
+<span class="t">&lt;div</span> <span class="a">id</span>=<span class="v">"results"</span><span class="t">&gt;&lt;/div&gt;</span></div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════ 02 TEXT -->
+  <div class="cat" id="text">
+    <span class="cat-num">02</span>
+    <h2>Text & Typography</h2>
+    <span class="cat-desc">Always use headings in order h1→h2→h3. Never skip for styling.</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Headings</div>
+      <div class="card-desc">h1 = page title (one per page). h2–h6 = section hierarchy.</div>
+      <div class="code"><span class="t">&lt;h1&gt;</span>Page Title<span class="t">&lt;/h1&gt;</span>
+<span class="t">&lt;h2&gt;</span>Section Heading<span class="t">&lt;/h2&gt;</span>
+<span class="t">&lt;h3&gt;</span>Sub-section<span class="t">&lt;/h3&gt;</span>
+<span class="t">&lt;h4&gt;</span>Minor heading<span class="t">&lt;/h4&gt;</span>
+<span class="t">&lt;h5&gt;</span>Small heading<span class="t">&lt;/h5&gt;</span>
+<span class="t">&lt;h6&gt;</span>Smallest<span class="t">&lt;/h6&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Paragraph</div>
+      <div class="card-desc">Wrap all body text in &lt;p&gt;. Most-used text element.</div>
+      <div class="code"><span class="t">&lt;p&gt;</span>This is a paragraph of text.<span class="t">&lt;/p&gt;</span>
+
+<span class="t">&lt;p&gt;</span>Each paragraph is its own block.
+  Line breaks inside don't matter —
+  use CSS margin for spacing.
+<span class="t">&lt;/p&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Blockquote & Pre</div>
+      <div class="card-desc">blockquote = quotes/testimonials. pre = preformatted text.</div>
+      <div class="code"><span class="t">&lt;blockquote&gt;</span>
+  A quote or testimonial here.
+<span class="t">&lt;/blockquote&gt;</span>
+
+<span class="c">&lt;!-- pre: preserves spaces and line breaks --&gt;</span>
+<span class="t">&lt;pre&gt;</span>
+  Line 1
+    Indented line 2
+<span class="t">&lt;/pre&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Line Break & Divider</div>
+      <div class="card-desc">br = forced line break (use sparingly). hr = visual separator.</div>
+      <div class="code"><span class="t">&lt;p&gt;</span>Line one.<span class="t">&lt;br&gt;</span>
+Line two — same paragraph.<span class="t">&lt;/p&gt;</span>
+
+<span class="c">&lt;!-- Horizontal rule: visual dividing line --&gt;</span>
+<span class="t">&lt;hr&gt;</span></div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════ 03 LISTS -->
+  <div class="cat" id="lists">
+    <span class="cat-num">03</span>
+    <h2>Lists</h2>
+    <span class="cat-desc">ul = bullets · ol = numbered · dl = key-value pairs</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Unordered List (bullets)</div>
+      <div class="card-desc">For items with no particular order. Most common list type.</div>
+      <div class="code"><span class="t">&lt;ul&gt;</span>
+  <span class="t">&lt;li&gt;</span>First item<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>Second item<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>Nested list:
+    <span class="t">&lt;ul&gt;</span>
+      <span class="t">&lt;li&gt;</span>Sub-item<span class="t">&lt;/li&gt;</span>
+    <span class="t">&lt;/ul&gt;</span>
+  <span class="t">&lt;/li&gt;</span>
+<span class="t">&lt;/ul&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Ordered List (numbered)</div>
+      <div class="card-desc">For steps, rankings, or sequences.</div>
+      <div class="code"><span class="t">&lt;ol&gt;</span>
+  <span class="t">&lt;li&gt;</span>First step<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>Second step<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>Third step<span class="t">&lt;/li&gt;</span>
+<span class="t">&lt;/ol&gt;</span>
+
+<span class="c">&lt;!-- Start from a different number --&gt;</span>
+<span class="t">&lt;ol</span> <span class="a">start</span>=<span class="v">"5"</span><span class="t">&gt;</span>
+  <span class="t">&lt;li&gt;</span>This starts at 5<span class="t">&lt;/li&gt;</span>
+<span class="t">&lt;/ol&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Definition List (key-value)</div>
+      <div class="card-desc">Perfect for settings, metadata, glossaries, or label-value pairs.</div>
+      <div class="code"><span class="t">&lt;dl&gt;</span>
+  <span class="t">&lt;dt&gt;</span>Status<span class="t">&lt;/dt&gt;</span>
+  <span class="t">&lt;dd&gt;</span>Active<span class="t">&lt;/dd&gt;</span>
+
+  <span class="t">&lt;dt&gt;</span>Created<span class="t">&lt;/dt&gt;</span>
+  <span class="t">&lt;dd&gt;</span>May 23, 2026<span class="t">&lt;/dd&gt;</span>
+
+  <span class="t">&lt;dt&gt;</span>Role<span class="t">&lt;/dt&gt;</span>
+  <span class="t">&lt;dd&gt;</span>Administrator<span class="t">&lt;/dd&gt;</span>
+<span class="t">&lt;/dl&gt;</span></div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════ 04 LINKS -->
+  <div class="cat" id="links">
+    <span class="cat-num">04</span>
+    <h2>Links & Navigation</h2>
+    <span class="cat-desc">href is required. Always describe the destination in the link text.</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Link Types</div>
+      <div class="card-desc">All the ways an anchor tag can link.</div>
+      <div class="code"><span class="c">&lt;!-- External page --&gt;</span>
+<span class="t">&lt;a</span> <span class="a">href</span>=<span class="v">"https://example.com"</span><span class="t">&gt;</span>Visit<span class="t">&lt;/a&gt;</span>
+
+<span class="c">&lt;!-- Open in new tab --&gt;</span>
+<span class="t">&lt;a</span> <span class="a">href</span>=<span class="v">"https://example.com"</span>
+   <span class="a">target</span>=<span class="v">"_blank"</span><span class="t">&gt;</span>New tab<span class="t">&lt;/a&gt;</span>
+
+<span class="c">&lt;!-- Internal page --&gt;</span>
+<span class="t">&lt;a</span> <span class="a">href</span>=<span class="v">"/users"</span><span class="t">&gt;</span>Users page<span class="t">&lt;/a&gt;</span>
+
+<span class="c">&lt;!-- Jump to section on same page --&gt;</span>
+<span class="t">&lt;a</span> <span class="a">href</span>=<span class="v">"#section-id"</span><span class="t">&gt;</span>Jump down<span class="t">&lt;/a&gt;</span>
+
+<span class="c">&lt;!-- Email / Phone --&gt;</span>
+<span class="t">&lt;a</span> <span class="a">href</span>=<span class="v">"mailto:you@email.com"</span><span class="t">&gt;</span>Email<span class="t">&lt;/a&gt;</span>
+<span class="t">&lt;a</span> <span class="a">href</span>=<span class="v">"tel:+15551234567"</span><span class="t">&gt;</span>Call<span class="t">&lt;/a&gt;</span>
+
+<span class="c">&lt;!-- Download a file --&gt;</span>
+<span class="t">&lt;a</span> <span class="a">href</span>=<span class="v">"/report.pdf"</span>
+   <span class="a">download</span><span class="t">&gt;</span>Download PDF<span class="t">&lt;/a&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Navigation Bar</div>
+      <div class="card-desc">nav + ul = standard pattern. Pico CSS auto-styles this as a horizontal bar.</div>
+      <div class="code"><span class="t">&lt;nav&gt;</span>
+  <span class="t">&lt;ul&gt;</span>
+    <span class="t">&lt;li&gt;&lt;a</span> <span class="a">href</span>=<span class="v">"/"</span><span class="t">&gt;</span>Home<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="t">&lt;li&gt;&lt;a</span> <span class="a">href</span>=<span class="v">"/dashboard"</span><span class="t">&gt;</span>Dashboard<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="t">&lt;li&gt;&lt;a</span> <span class="a">href</span>=<span class="v">"/users"</span><span class="t">&gt;</span>Users<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="t">&lt;li&gt;&lt;a</span> <span class="a">href</span>=<span class="v">"/reports"</span><span class="t">&gt;</span>Reports<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+  <span class="t">&lt;/ul&gt;</span>
+<span class="t">&lt;/nav&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Breadcrumb</div>
+      <div class="card-desc">Common navigation pattern for showing page hierarchy.</div>
+      <div class="code"><span class="t">&lt;nav</span> <span class="a">aria-label</span>=<span class="v">"breadcrumb"</span><span class="t">&gt;</span>
+  <span class="t">&lt;ol&gt;</span>
+    <span class="t">&lt;li&gt;&lt;a</span> <span class="a">href</span>=<span class="v">"/"</span><span class="t">&gt;</span>Home<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="t">&lt;li&gt;&lt;a</span> <span class="a">href</span>=<span class="v">"/users"</span><span class="t">&gt;</span>Users<span class="t">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="t">&lt;li&gt;</span>John Smith<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;/ol&gt;</span>
+<span class="t">&lt;/nav&gt;</span></div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════ 05 MEDIA -->
+  <div class="cat" id="media">
+    <span class="cat-num">05</span>
+    <h2>Images & Media</h2>
+    <span class="cat-desc">Always include alt text on images — required for accessibility and SEO.</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Image</div>
+      <div class="card-desc">Self-closing tag. src = path. alt = description (required).</div>
+      <div class="code"><span class="c">&lt;!-- Basic --&gt;</span>
+<span class="t">&lt;img</span> <span class="a">src</span>=<span class="v">"photo.jpg"</span>
+     <span class="a">alt</span>=<span class="v">"User profile photo"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- With fixed size --&gt;</span>
+<span class="t">&lt;img</span> <span class="a">src</span>=<span class="v">"logo.png"</span>
+     <span class="a">alt</span>=<span class="v">"Company logo"</span>
+     <span class="a">width</span>=<span class="v">"200"</span>
+     <span class="a">height</span>=<span class="v">"60"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- Responsive (fills container) --&gt;</span>
+<span class="t">&lt;img</span> <span class="a">src</span>=<span class="v">"banner.jpg"</span>
+     <span class="a">alt</span>=<span class="v">"Banner"</span>
+     <span class="a">style</span>=<span class="v">"width:100%;height:auto"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- Decorative (no alt needed) --&gt;</span>
+<span class="t">&lt;img</span> <span class="a">src</span>=<span class="v">"divider.svg"</span> <span class="a">alt</span>=<span class="v">""</span><span class="t">&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Figure with Caption</div>
+      <div class="card-desc">Wraps an image with a semantic caption. Great for charts, screenshots.</div>
+      <div class="code"><span class="t">&lt;figure&gt;</span>
+  <span class="t">&lt;img</span> <span class="a">src</span>=<span class="v">"chart.png"</span>
+       <span class="a">alt</span>=<span class="v">"Q3 Sales Chart"</span>
+       <span class="a">style</span>=<span class="v">"width:100%"</span><span class="t">&gt;</span>
+  <span class="t">&lt;figcaption&gt;</span>
+    Figure 1 — Q3 Sales Results
+  <span class="t">&lt;/figcaption&gt;</span>
+<span class="t">&lt;/figure&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Video</div>
+      <div class="card-desc">controls shows play/pause/volume. Multiple source = fallback formats.</div>
+      <div class="code"><span class="t">&lt;video</span> <span class="a">controls</span> <span class="a">width</span>=<span class="v">"100%"</span><span class="t">&gt;</span>
+  <span class="t">&lt;source</span> <span class="a">src</span>=<span class="v">"video.mp4"</span>
+          <span class="a">type</span>=<span class="v">"video/mp4"</span><span class="t">&gt;</span>
+  <span class="t">&lt;source</span> <span class="a">src</span>=<span class="v">"video.webm"</span>
+          <span class="a">type</span>=<span class="v">"video/webm"</span><span class="t">&gt;</span>
+<span class="t">&lt;/video&gt;</span>
+
+<span class="c">&lt;!-- autoplay (muted required for autoplay) --&gt;</span>
+<span class="t">&lt;video</span> <span class="a">autoplay</span> <span class="a">muted</span> <span class="a">loop</span>
+       <span class="a">width</span>=<span class="v">"100%"</span><span class="t">&gt;</span>
+  <span class="t">&lt;source</span> <span class="a">src</span>=<span class="v">"bg.mp4"</span> <span class="a">type</span>=<span class="v">"video/mp4"</span><span class="t">&gt;</span>
+<span class="t">&lt;/video&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Audio & Iframe</div>
+      <div class="card-desc">audio = sound player. iframe = embed another page, PDF, or map.</div>
+      <div class="code"><span class="t">&lt;audio</span> <span class="a">controls</span><span class="t">&gt;</span>
+  <span class="t">&lt;source</span> <span class="a">src</span>=<span class="v">"audio.mp3"</span>
+          <span class="a">type</span>=<span class="v">"audio/mpeg"</span><span class="t">&gt;</span>
+<span class="t">&lt;/audio&gt;</span>
+
+<span class="c">&lt;!-- Embed a page, PDF, or Google Map --&gt;</span>
+<span class="t">&lt;iframe</span>
+  <span class="a">src</span>=<span class="v">"https://maps.google.com/..."</span>
+  <span class="a">width</span>=<span class="v">"100%"</span>
+  <span class="a">height</span>=<span class="v">"400"</span>
+  <span class="a">loading</span>=<span class="v">"lazy"</span><span class="t">&gt;</span>
+<span class="t">&lt;/iframe&gt;</span></div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════ 06 TABLES -->
+  <div class="cat" id="tables">
+    <span class="cat-num">06</span>
+    <h2>Tables</h2>
+    <span class="cat-desc">For data only. Always use thead / tbody / tfoot.</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Full Table Structure</div>
+      <div class="card-desc">th = header cell (bold). td = data cell. colspan/rowspan = merge cells.</div>
+      <div class="code"><span class="t">&lt;table&gt;</span>
+  <span class="t">&lt;thead&gt;</span>
+    <span class="t">&lt;tr&gt;</span>
+      <span class="t">&lt;th&gt;</span>Name<span class="t">&lt;/th&gt;</span>
+      <span class="t">&lt;th&gt;</span>Role<span class="t">&lt;/th&gt;</span>
+      <span class="t">&lt;th&gt;</span>Status<span class="t">&lt;/th&gt;</span>
+    <span class="t">&lt;/tr&gt;</span>
+  <span class="t">&lt;/thead&gt;</span>
+  <span class="t">&lt;tbody&gt;</span>
+    <span class="t">&lt;tr&gt;</span>
+      <span class="t">&lt;td&gt;</span>John Smith<span class="t">&lt;/td&gt;</span>
+      <span class="t">&lt;td&gt;</span>Admin<span class="t">&lt;/td&gt;</span>
+      <span class="t">&lt;td&gt;</span>Active<span class="t">&lt;/td&gt;</span>
+    <span class="t">&lt;/tr&gt;</span>
+  <span class="t">&lt;/tbody&gt;</span>
+  <span class="t">&lt;tfoot&gt;</span>
+    <span class="t">&lt;tr&gt;</span>
+      <span class="t">&lt;td</span> <span class="a">colspan</span>=<span class="v">"3"</span><span class="t">&gt;</span>1 user<span class="t">&lt;/td&gt;</span>
+    <span class="t">&lt;/tr&gt;</span>
+  <span class="t">&lt;/tfoot&gt;</span>
+<span class="t">&lt;/table&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Merge Cells</div>
+      <div class="card-desc">colspan = merge across columns. rowspan = merge down rows.</div>
+      <div class="code"><span class="c">&lt;!-- colspan: span 2 columns --&gt;</span>
+<span class="t">&lt;td</span> <span class="a">colspan</span>=<span class="v">"2"</span><span class="t">&gt;</span>Spans 2 cols<span class="t">&lt;/td&gt;</span>
+
+<span class="c">&lt;!-- rowspan: span 2 rows --&gt;</span>
+<span class="t">&lt;td</span> <span class="a">rowspan</span>=<span class="v">"2"</span><span class="t">&gt;</span>Spans 2 rows<span class="t">&lt;/td&gt;</span>
+
+<span class="c">&lt;!-- scope: accessibility for headers --&gt;</span>
+<span class="t">&lt;th</span> <span class="a">scope</span>=<span class="v">"col"</span><span class="t">&gt;</span>Column header<span class="t">&lt;/th&gt;</span>
+<span class="t">&lt;th</span> <span class="a">scope</span>=<span class="v">"row"</span><span class="t">&gt;</span>Row header<span class="t">&lt;/th&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Caption & Column Groups</div>
+      <div class="card-desc">caption = table title. colgroup = style whole columns.</div>
+      <div class="code"><span class="t">&lt;table&gt;</span>
+  <span class="t">&lt;caption&gt;</span>Monthly Sales<span class="t">&lt;/caption&gt;</span>
+
+  <span class="c">&lt;!-- Style entire columns --&gt;</span>
+  <span class="t">&lt;colgroup&gt;</span>
+    <span class="t">&lt;col</span> <span class="a">style</span>=<span class="v">"width:40%"</span><span class="t">&gt;</span>
+    <span class="t">&lt;col</span> <span class="a">style</span>=<span class="v">"width:30%"</span><span class="t">&gt;</span>
+    <span class="t">&lt;col</span> <span class="a">style</span>=<span class="v">"width:30%"</span><span class="t">&gt;</span>
+  <span class="t">&lt;/colgroup&gt;</span>
+
+  <span class="t">&lt;thead&gt;</span>...<span class="t">&lt;/thead&gt;</span>
+  <span class="t">&lt;tbody&gt;</span>...<span class="t">&lt;/tbody&gt;</span>
+<span class="t">&lt;/table&gt;</span></div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════ 07 FORMS -->
+  <div class="cat" id="forms">
+    <span class="cat-num">07</span>
+    <h2>Forms & Inputs</h2>
+    <span class="cat-desc">Most important section for web apps — how users give you data.</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Form Element</div>
+      <div class="card-desc">Wraps all inputs. action = where to send. method = get or post.</div>
+      <div class="code"><span class="c">&lt;!-- POST to a URL --&gt;</span>
+<span class="t">&lt;form</span> <span class="a">method</span>=<span class="v">"post"</span>
+      <span class="a">action</span>=<span class="v">"/users/create"</span><span class="t">&gt;</span>
+  ...inputs...
+  <span class="t">&lt;button</span> <span class="a">type</span>=<span class="v">"submit"</span><span class="t">&gt;</span>Save<span class="t">&lt;/button&gt;</span>
+<span class="t">&lt;/form&gt;</span>
+
+<span class="c">&lt;!-- File upload form --&gt;</span>
+<span class="t">&lt;form</span> <span class="a">method</span>=<span class="v">"post"</span>
+      <span class="a">enctype</span>=<span class="v">"multipart/form-data"</span><span class="t">&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"file"</span> <span class="a">name</span>=<span class="v">"upload"</span><span class="t">&gt;</span>
+<span class="t">&lt;/form&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Text Inputs</div>
+      <div class="card-desc">type tells browser what kind of data to expect — changes keyboard on mobile too.</div>
+      <div class="code"><span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"text"</span>     <span class="a">name</span>=<span class="v">"name"</span><span class="t">&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"email"</span>    <span class="a">name</span>=<span class="v">"email"</span><span class="t">&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"password"</span> <span class="a">name</span>=<span class="v">"pass"</span><span class="t">&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"number"</span>   <span class="a">name</span>=<span class="v">"age"</span>
+       <span class="a">min</span>=<span class="v">"0"</span> <span class="a">max</span>=<span class="v">"120"</span><span class="t">&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"tel"</span>      <span class="a">name</span>=<span class="v">"phone"</span><span class="t">&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"url"</span>      <span class="a">name</span>=<span class="v">"site"</span><span class="t">&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"search"</span>   <span class="a">name</span>=<span class="v">"q"</span><span class="t">&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"date"</span>     <span class="a">name</span>=<span class="v">"dob"</span><span class="t">&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"time"</span>     <span class="a">name</span>=<span class="v">"time"</span><span class="t">&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"datetime-local"</span>
+       <span class="a">name</span>=<span class="v">"dt"</span><span class="t">&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"color"</span>    <span class="a">name</span>=<span class="v">"color"</span><span class="t">&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"range"</span>    <span class="a">name</span>=<span class="v">"val"</span>
+       <span class="a">min</span>=<span class="v">"0"</span> <span class="a">max</span>=<span class="v">"100"</span><span class="t">&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"file"</span>     <span class="a">name</span>=<span class="v">"doc"</span><span class="t">&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Special Inputs</div>
+      <div class="card-desc">Hidden sends data invisibly. Readonly shows but locks. Disabled skips submission.</div>
+      <div class="code"><span class="c">&lt;!-- Hidden: sends data user can't see --&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"hidden"</span>
+       <span class="a">name</span>=<span class="v">"user_id"</span>
+       <span class="a">value</span>=<span class="v">"42"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- Readonly: visible but can't edit --&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"text"</span>
+       <span class="a">value</span>=<span class="v">"Read only"</span>
+       <span class="a">readonly</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- Disabled: greyed out, not submitted --&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"text"</span>
+       <span class="a">value</span>=<span class="v">"Disabled"</span>
+       <span class="a">disabled</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- Autofocus: focus on page load --&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"search"</span>
+       <span class="a">autofocus</span><span class="t">&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Input Validation Attributes</div>
+      <div class="card-desc">Browser validates before submitting — no JavaScript needed.</div>
+      <div class="code"><span class="c">&lt;!-- Required field --&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"text"</span> <span class="a">required</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- Min/max length --&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"text"</span>
+       <span class="a">minlength</span>=<span class="v">"3"</span>
+       <span class="a">maxlength</span>=<span class="v">"50"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- Regex pattern --&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"text"</span>
+       <span class="a">pattern</span>=<span class="v">"[A-Za-z]{3,}"</span>
+       <span class="a">title</span>=<span class="v">"3+ letters only"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- Placeholder text --&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"email"</span>
+       <span class="a">placeholder</span>=<span class="v">"you@example.com"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- Pre-filled value --&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"text"</span>
+       <span class="a">value</span>=<span class="v">"John Smith"</span><span class="t">&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Label</div>
+      <div class="card-desc">Always pair labels with inputs. Clicking the label focuses the input.</div>
+      <div class="code"><span class="c">&lt;!-- Method 1: wrap the input --&gt;</span>
+<span class="t">&lt;label&gt;</span>
+  Full Name
+  <span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"text"</span> <span class="a">name</span>=<span class="v">"name"</span><span class="t">&gt;</span>
+<span class="t">&lt;/label&gt;</span>
+
+<span class="c">&lt;!-- Method 2: for/id link --&gt;</span>
+<span class="t">&lt;label</span> <span class="a">for</span>=<span class="v">"email"</span><span class="t">&gt;</span>Email<span class="t">&lt;/label&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"email"</span>
+       <span class="a">id</span>=<span class="v">"email"</span>
+       <span class="a">name</span>=<span class="v">"email"</span><span class="t">&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Textarea & Select</div>
+      <div class="card-desc">textarea = multi-line text. select = dropdown picker.</div>
+      <div class="code"><span class="c">&lt;!-- Multi-line text --&gt;</span>
+<span class="t">&lt;textarea</span> <span class="a">name</span>=<span class="v">"notes"</span>
+          <span class="a">rows</span>=<span class="v">"4"</span>
+          <span class="a">cols</span>=<span class="v">"50"</span>
+          <span class="a">placeholder</span>=<span class="v">"Enter notes..."</span><span class="t">&gt;</span>
+<span class="t">&lt;/textarea&gt;</span>
+
+<span class="c">&lt;!-- Dropdown --&gt;</span>
+<span class="t">&lt;select</span> <span class="a">name</span>=<span class="v">"role"</span><span class="t">&gt;</span>
+  <span class="t">&lt;option</span> <span class="a">value</span>=<span class="v">""</span><span class="t">&gt;</span>Choose...<span class="t">&lt;/option&gt;</span>
+  <span class="t">&lt;option</span> <span class="a">value</span>=<span class="v">"admin"</span><span class="t">&gt;</span>Admin<span class="t">&lt;/option&gt;</span>
+  <span class="t">&lt;option</span> <span class="a">value</span>=<span class="v">"editor"</span><span class="t">&gt;</span>Editor<span class="t">&lt;/option&gt;</span>
+<span class="t">&lt;/select&gt;</span>
+
+<span class="c">&lt;!-- Multi-select --&gt;</span>
+<span class="t">&lt;select</span> <span class="a">name</span>=<span class="v">"tags"</span> <span class="a">multiple</span><span class="t">&gt;</span>
+  <span class="t">&lt;option&gt;</span>Python<span class="t">&lt;/option&gt;</span>
+  <span class="t">&lt;option&gt;</span>JavaScript<span class="t">&lt;/option&gt;</span>
+<span class="t">&lt;/select&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Checkbox & Radio</div>
+      <div class="card-desc">checkbox = pick many. radio = pick one (same name = same group).</div>
+      <div class="code"><span class="c">&lt;!-- Checkboxes: pick multiple --&gt;</span>
+<span class="t">&lt;fieldset&gt;</span>
+  <span class="t">&lt;legend&gt;</span>Notify by:<span class="t">&lt;/legend&gt;</span>
+  <span class="t">&lt;label&gt;</span>
+    <span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"checkbox"</span>
+           <span class="a">name</span>=<span class="v">"notify"</span>
+           <span class="a">value</span>=<span class="v">"email"</span>
+           <span class="a">checked</span><span class="t">&gt;</span> Email
+  <span class="t">&lt;/label&gt;</span>
+  <span class="t">&lt;label&gt;</span>
+    <span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"checkbox"</span>
+           <span class="a">value</span>=<span class="v">"sms"</span><span class="t">&gt;</span> SMS
+  <span class="t">&lt;/label&gt;</span>
+<span class="t">&lt;/fieldset&gt;</span>
+
+<span class="c">&lt;!-- Radio: pick one --&gt;</span>
+<span class="t">&lt;fieldset&gt;</span>
+  <span class="t">&lt;legend&gt;</span>Plan:<span class="t">&lt;/legend&gt;</span>
+  <span class="t">&lt;label&gt;</span>
+    <span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"radio"</span>
+           <span class="a">name</span>=<span class="v">"plan"</span>
+           <span class="a">value</span>=<span class="v">"free"</span><span class="t">&gt;</span> Free
+  <span class="t">&lt;/label&gt;</span>
+  <span class="t">&lt;label&gt;</span>
+    <span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"radio"</span>
+           <span class="a">name</span>=<span class="v">"plan"</span>
+           <span class="a">value</span>=<span class="v">"pro"</span><span class="t">&gt;</span> Pro
+  <span class="t">&lt;/label&gt;</span>
+<span class="t">&lt;/fieldset&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Datalist (Autocomplete)</div>
+      <div class="card-desc">Combines free text input with dropdown suggestions. No JS needed.</div>
+      <div class="code"><span class="t">&lt;input</span> <span class="a">list</span>=<span class="v">"cities"</span>
+       <span class="a">name</span>=<span class="v">"city"</span>
+       <span class="a">placeholder</span>=<span class="v">"Type a city..."</span><span class="t">&gt;</span>
+
+<span class="t">&lt;datalist</span> <span class="a">id</span>=<span class="v">"cities"</span><span class="t">&gt;</span>
+  <span class="t">&lt;option</span> <span class="a">value</span>=<span class="v">"New York"</span><span class="t">&gt;</span>
+  <span class="t">&lt;option</span> <span class="a">value</span>=<span class="v">"London"</span><span class="t">&gt;</span>
+  <span class="t">&lt;option</span> <span class="a">value</span>=<span class="v">"Tokyo"</span><span class="t">&gt;</span>
+  <span class="t">&lt;option</span> <span class="a">value</span>=<span class="v">"Sydney"</span><span class="t">&gt;</span>
+<span class="t">&lt;/datalist&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Buttons</div>
+      <div class="card-desc">type="submit" sends form. type="button" does nothing until JS handles it.</div>
+      <div class="code"><span class="c">&lt;!-- Submit the form --&gt;</span>
+<span class="t">&lt;button</span> <span class="a">type</span>=<span class="v">"submit"</span><span class="t">&gt;</span>Save<span class="t">&lt;/button&gt;</span>
+
+<span class="c">&lt;!-- Reset all fields --&gt;</span>
+<span class="t">&lt;button</span> <span class="a">type</span>=<span class="v">"reset"</span><span class="t">&gt;</span>Reset<span class="t">&lt;/button&gt;</span>
+
+<span class="c">&lt;!-- General purpose button --&gt;</span>
+<span class="t">&lt;button</span> <span class="a">type</span>=<span class="v">"button"</span>
+        <span class="a">onclick</span>=<span class="v">"doSomething()"</span><span class="t">&gt;</span>
+  Click Me
+<span class="t">&lt;/button&gt;</span>
+
+<span class="c">&lt;!-- Disabled --&gt;</span>
+<span class="t">&lt;button</span> <span class="a">disabled</span><span class="t">&gt;</span>Not Available<span class="t">&lt;/button&gt;</span>
+
+<span class="c">&lt;!-- Button with form id (outside form) --&gt;</span>
+<span class="t">&lt;button</span> <span class="a">type</span>=<span class="v">"submit"</span>
+        <span class="a">form</span>=<span class="v">"my-form"</span><span class="t">&gt;</span>
+  Submit from outside
+<span class="t">&lt;/button&gt;</span></div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════ 08 LAYOUT -->
+  <div class="cat" id="layout">
+    <span class="cat-num">08</span>
+    <h2>Layout & Containers</h2>
+    <span class="cat-desc">div = block · span = inline · article = card · section = group</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">div & span</div>
+      <div class="card-desc">div = block-level container (new line). span = inline (stays in text flow).</div>
+      <div class="code"><span class="c">&lt;!-- div: groups block elements --&gt;</span>
+<span class="t">&lt;div</span> <span class="a">class</span>=<span class="v">"card"</span><span class="t">&gt;</span>
+  <span class="t">&lt;h2&gt;</span>Title<span class="t">&lt;/h2&gt;</span>
+  <span class="t">&lt;p&gt;</span>Content<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;/div&gt;</span>
+
+<span class="c">&lt;!-- span: styles part of text --&gt;</span>
+<span class="t">&lt;p&gt;</span>
+  Price: <span class="t">&lt;span</span> <span class="a">class</span>=<span class="v">"price"</span><span class="t">&gt;</span>$49<span class="t">&lt;/span&gt;</span>
+  Status: <span class="t">&lt;span</span> <span class="a">class</span>=<span class="v">"badge"</span><span class="t">&gt;</span>Active<span class="t">&lt;/span&gt;</span>
+<span class="t">&lt;/p&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">id & class Attributes</div>
+      <div class="card-desc">id = unique (one per page, used for JS/anchor). class = reusable (styling).</div>
+      <div class="code"><span class="c">&lt;!-- id: unique identifier --&gt;</span>
+<span class="t">&lt;div</span> <span class="a">id</span>=<span class="v">"main-nav"</span><span class="t">&gt;</span>...<span class="t">&lt;/div&gt;</span>
+<span class="t">&lt;div</span> <span class="a">id</span>=<span class="v">"user-table"</span><span class="t">&gt;</span>...<span class="t">&lt;/div&gt;</span>
+
+<span class="c">&lt;!-- class: reusable style group --&gt;</span>
+<span class="t">&lt;div</span> <span class="a">class</span>=<span class="v">"card"</span><span class="t">&gt;</span>...<span class="t">&lt;/div&gt;</span>
+<span class="t">&lt;div</span> <span class="a">class</span>=<span class="v">"card"</span><span class="t">&gt;</span>...<span class="t">&lt;/div&gt;</span>
+
+<span class="c">&lt;!-- multiple classes --&gt;</span>
+<span class="t">&lt;div</span> <span class="a">class</span>=<span class="v">"card card--featured"</span><span class="t">&gt;</span>...<span class="t">&lt;/div&gt;</span>
+
+<span class="c">&lt;!-- id + class together --&gt;</span>
+<span class="t">&lt;section</span> <span class="a">id</span>=<span class="v">"users"</span>
+         <span class="a">class</span>=<span class="v">"container"</span><span class="t">&gt;</span>...<span class="t">&lt;/section&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">data- Attributes</div>
+      <div class="card-desc">Store custom data on any element. Read with JavaScript. Great for passing backend data to JS.</div>
+      <div class="code"><span class="c">&lt;!-- Any name after data- is valid --&gt;</span>
+<span class="t">&lt;div</span> <span class="a">data-user-id</span>=<span class="v">"42"</span>
+     <span class="a">data-role</span>=<span class="v">"admin"</span>
+     <span class="a">data-status</span>=<span class="v">"active"</span><span class="t">&gt;</span>
+  John Smith
+<span class="t">&lt;/div&gt;</span>
+
+<span class="c">&lt;!-- Read in JavaScript --&gt;</span>
+<span class="t">&lt;script&gt;</span>
+  const el = document.querySelector('div');
+  el.dataset.userId  <span class="c">// "42"</span>
+  el.dataset.role    <span class="c">// "admin"</span>
+<span class="t">&lt;/script&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Inline Styles</div>
+      <div class="card-desc">Quick one-off styles. Use sparingly — prefer CSS classes.</div>
+      <div class="code"><span class="c">&lt;!-- Direct style attribute --&gt;</span>
+<span class="t">&lt;p</span> <span class="a">style</span>=<span class="v">"color: red; font-size: 18px;"</span><span class="t">&gt;</span>
+  Red text
+<span class="t">&lt;/p&gt;</span>
+
+<span class="t">&lt;div</span> <span class="a">style</span>=<span class="v">"
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f1f5f9;
+"</span><span class="t">&gt;</span>
+  <span class="t">&lt;div&gt;</span>Col 1<span class="t">&lt;/div&gt;</span>
+  <span class="t">&lt;div&gt;</span>Col 2<span class="t">&lt;/div&gt;</span>
+<span class="t">&lt;/div&gt;</span></div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════ 09 INTERACTIVE -->
+  <div class="cat" id="interactive">
+    <span class="cat-num">09</span>
+    <h2>Interactive Elements</h2>
+    <span class="cat-desc">All native HTML — no JavaScript library needed.</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Details / Summary (Accordion)</div>
+      <div class="card-desc">Native collapsible — zero JavaScript. Perfect for FAQs.</div>
+      <div class="code"><span class="t">&lt;details&gt;</span>
+  <span class="t">&lt;summary&gt;</span>Click to expand<span class="t">&lt;/summary&gt;</span>
+  <span class="t">&lt;p&gt;</span>Hidden content shown on expand.<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;/details&gt;</span>
+
+<span class="c">&lt;!-- Open by default --&gt;</span>
+<span class="t">&lt;details</span> <span class="a">open</span><span class="t">&gt;</span>
+  <span class="t">&lt;summary&gt;</span>Already expanded<span class="t">&lt;/summary&gt;</span>
+  <span class="t">&lt;p&gt;</span>Visible immediately.<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;/details&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Dialog (Modal)</div>
+      <div class="card-desc">Native modal — no library. showModal() opens it with backdrop.</div>
+      <div class="code"><span class="t">&lt;dialog</span> <span class="a">id</span>=<span class="v">"my-modal"</span><span class="t">&gt;</span>
+  <span class="t">&lt;h3&gt;</span>Confirm Delete<span class="t">&lt;/h3&gt;</span>
+  <span class="t">&lt;p&gt;</span>Are you sure?<span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;button</span>
+    <span class="a">onclick</span>=<span class="v">"this.closest('dialog')
+            .close()"</span><span class="t">&gt;</span>Cancel<span class="t">&lt;/button&gt;</span>
+  <span class="t">&lt;button&gt;</span>Confirm<span class="t">&lt;/button&gt;</span>
+<span class="t">&lt;/dialog&gt;</span>
+
+<span class="c">&lt;!-- Open it with one line of JS --&gt;</span>
+<span class="t">&lt;button</span>
+  <span class="a">onclick</span>=<span class="v">"document.getElementById(
+           'my-modal').showModal()"</span><span class="t">&gt;</span>
+  Delete
+<span class="t">&lt;/button&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Progress & Meter</div>
+      <div class="card-desc">progress = task completion. meter = gauge/level (disk, score, rating).</div>
+      <div class="code"><span class="c">&lt;!-- Progress bar --&gt;</span>
+<span class="t">&lt;label&gt;</span>Upload: 65%
+  <span class="t">&lt;progress</span> <span class="a">value</span>=<span class="v">"65"</span>
+            <span class="a">max</span>=<span class="v">"100"</span><span class="t">&gt;</span>
+  <span class="t">&lt;/progress&gt;</span>
+<span class="t">&lt;/label&gt;</span>
+
+<span class="c">&lt;!-- Indeterminate (unknown duration) --&gt;</span>
+<span class="t">&lt;progress&gt;&lt;/progress&gt;</span>
+
+<span class="c">&lt;!-- Meter: gauge with thresholds --&gt;</span>
+<span class="t">&lt;meter</span> <span class="a">value</span>=<span class="v">"0.75"</span>
+       <span class="a">min</span>=<span class="v">"0"</span> <span class="a">max</span>=<span class="v">"1"</span>
+       <span class="a">low</span>=<span class="v">"0.25"</span>
+       <span class="a">high</span>=<span class="v">"0.75"</span>
+       <span class="a">optimum</span>=<span class="v">"0.5"</span><span class="t">&gt;</span>
+  75%
+<span class="t">&lt;/meter&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Tabindex & Focus</div>
+      <div class="card-desc">Control keyboard navigation order and focusability.</div>
+      <div class="code"><span class="c">&lt;!-- Make any element focusable --&gt;</span>
+<span class="t">&lt;div</span> <span class="a">tabindex</span>=<span class="v">"0"</span><span class="t">&gt;</span>Focusable div<span class="t">&lt;/div&gt;</span>
+
+<span class="c">&lt;!-- Custom tab order --&gt;</span>
+<span class="t">&lt;input</span> <span class="a">tabindex</span>=<span class="v">"1"</span> <span class="a">name</span>=<span class="v">"first"</span><span class="t">&gt;</span>
+<span class="t">&lt;input</span> <span class="a">tabindex</span>=<span class="v">"3"</span> <span class="a">name</span>=<span class="v">"third"</span><span class="t">&gt;</span>
+<span class="t">&lt;input</span> <span class="a">tabindex</span>=<span class="v">"2"</span> <span class="a">name</span>=<span class="v">"second"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- Remove from tab order --&gt;</span>
+<span class="t">&lt;button</span> <span class="a">tabindex</span>=<span class="v">"-1"</span><span class="t">&gt;</span>Skip me<span class="t">&lt;/button&gt;</span>
+
+<span class="c">&lt;!-- Auto-focus on load --&gt;</span>
+<span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"search"</span> <span class="a">autofocus</span><span class="t">&gt;</span></div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════ 10 SEMANTIC -->
+  <div class="cat" id="semantic">
+    <span class="cat-num">10</span>
+    <h2>Semantic Elements</h2>
+    <span class="cat-desc">Tell the browser what content means. Critical for SEO and accessibility.</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Page Regions</div>
+      <div class="card-desc">These replace generic divs with meaningful labels. Use one main per page.</div>
+      <div class="code"><span class="t">&lt;header&gt;</span>  <span class="c">← top of page or article</span>
+<span class="t">&lt;nav&gt;</span>     <span class="c">← navigation links</span>
+<span class="t">&lt;main&gt;</span>    <span class="c">← primary content (one per page)</span>
+<span class="t">&lt;section&gt;</span> <span class="c">← themed group with heading</span>
+<span class="t">&lt;article&gt;</span> <span class="c">← self-contained item / card</span>
+<span class="t">&lt;aside&gt;</span>   <span class="c">← sidebar / secondary content</span>
+<span class="t">&lt;footer&gt;</span>  <span class="c">← bottom of page or article</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Content Semantics</div>
+      <div class="card-desc">Elements that describe the meaning of specific content types.</div>
+      <div class="code"><span class="c">&lt;!-- Dates and times --&gt;</span>
+<span class="t">&lt;time</span> <span class="a">datetime</span>=<span class="v">"2026-05-23"</span><span class="t">&gt;</span>
+  May 23, 2026
+<span class="t">&lt;/time&gt;</span>
+
+<span class="c">&lt;!-- Contact info --&gt;</span>
+<span class="t">&lt;address&gt;</span>
+  <span class="t">&lt;a</span> <span class="a">href</span>=<span class="v">"mailto:hi@example.com"</span><span class="t">&gt;</span>
+    hi@example.com
+  <span class="t">&lt;/a&gt;</span>
+<span class="t">&lt;/address&gt;</span>
+
+<span class="c">&lt;!-- Search landmark --&gt;</span>
+<span class="t">&lt;search&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"search"</span> <span class="a">name</span>=<span class="v">"q"</span><span class="t">&gt;</span>
+<span class="t">&lt;/search&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Accessibility (aria) Attributes</div>
+      <div class="card-desc">Help screen readers understand your UI. Essential for professional apps.</div>
+      <div class="code"><span class="c">&lt;!-- Label non-text elements --&gt;</span>
+<span class="t">&lt;button</span> <span class="a">aria-label</span>=<span class="v">"Close menu"</span><span class="t">&gt;</span>✕<span class="t">&lt;/button&gt;</span>
+
+<span class="c">&lt;!-- Describe expanded state --&gt;</span>
+<span class="t">&lt;button</span> <span class="a">aria-expanded</span>=<span class="v">"false"</span><span class="t">&gt;</span>
+  Menu
+<span class="t">&lt;/button&gt;</span>
+
+<span class="c">&lt;!-- Mark a live update region --&gt;</span>
+<span class="t">&lt;div</span> <span class="a">aria-live</span>=<span class="v">"polite"</span>
+     <span class="a">id</span>=<span class="v">"status"</span><span class="t">&gt;</span>
+  Saved successfully!
+<span class="t">&lt;/div&gt;</span>
+
+<span class="c">&lt;!-- Hide from screen readers --&gt;</span>
+<span class="t">&lt;span</span> <span class="a">aria-hidden</span>=<span class="v">"true"</span><span class="t">&gt;</span>🎉<span class="t">&lt;/span&gt;</span>
+
+<span class="c">&lt;!-- Name a region --&gt;</span>
+<span class="t">&lt;nav</span> <span class="a">aria-label</span>=<span class="v">"Main navigation"</span><span class="t">&gt;</span>
+<span class="t">&lt;nav</span> <span class="a">aria-label</span>=<span class="v">"Breadcrumb"</span><span class="t">&gt;</span></div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════ 11 INLINE TEXT -->
+  <div class="cat" id="inline">
+    <span class="cat-num">11</span>
+    <h2>Inline Text Elements</h2>
+    <span class="cat-desc">Used inside paragraphs to mark specific words or phrases.</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Emphasis & Importance</div>
+      <div class="card-desc">strong = important (bold). em = stress/emphasis (italic). Both carry meaning.</div>
+      <div class="code"><span class="t">&lt;strong&gt;</span>Bold, important<span class="t">&lt;/strong&gt;</span>
+<span class="t">&lt;em&gt;</span>Italic, emphasis<span class="t">&lt;/em&gt;</span>
+<span class="t">&lt;mark&gt;</span>Highlighted / search match<span class="t">&lt;/mark&gt;</span>
+<span class="t">&lt;small&gt;</span>Fine print, copyright<span class="t">&lt;/small&gt;</span>
+<span class="t">&lt;b&gt;</span>Bold (no meaning)<span class="t">&lt;/b&gt;</span>
+<span class="t">&lt;i&gt;</span>Italic (no meaning)<span class="t">&lt;/i&gt;</span>
+<span class="t">&lt;u&gt;</span>Underline (no meaning)<span class="t">&lt;/u&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Code & Technical</div>
+      <div class="card-desc">code = inline snippet. kbd = keyboard key. pre+code = code block.</div>
+      <div class="code"><span class="c">&lt;!-- Inline code --&gt;</span>
+<span class="t">&lt;p&gt;</span>Use the <span class="t">&lt;code&gt;</span>print()<span class="t">&lt;/code&gt;</span> function.<span class="t">&lt;/p&gt;</span>
+
+<span class="c">&lt;!-- Keyboard shortcut --&gt;</span>
+<span class="t">&lt;p&gt;</span>Press <span class="t">&lt;kbd&gt;</span>Ctrl<span class="t">&lt;/kbd&gt;</span> + <span class="t">&lt;kbd&gt;</span>S<span class="t">&lt;/kbd&gt;</span><span class="t">&lt;/p&gt;</span>
+
+<span class="c">&lt;!-- Multi-line code block --&gt;</span>
+<span class="t">&lt;pre&gt;&lt;code&gt;</span>
+def hello():
+    print("Hello")
+<span class="t">&lt;/code&gt;&lt;/pre&gt;</span>
+
+<span class="c">&lt;!-- Sample output --&gt;</span>
+<span class="t">&lt;samp&gt;</span>Error: File not found<span class="t">&lt;/samp&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Changes, Sub, Sup & More</div>
+      <div class="card-desc">del/ins = track changes. sub/sup = math/chemistry. abbr = tooltip.</div>
+      <div class="code"><span class="t">&lt;del&gt;</span>Deleted text<span class="t">&lt;/del&gt;</span>
+<span class="t">&lt;ins&gt;</span>Inserted text<span class="t">&lt;/ins&gt;</span>
+
+<span class="c">&lt;!-- Subscript / Superscript --&gt;</span>
+H<span class="t">&lt;sub&gt;</span>2<span class="t">&lt;/sub&gt;</span>O
+E=mc<span class="t">&lt;sup&gt;</span>2<span class="t">&lt;/sup&gt;</span>
+
+<span class="c">&lt;!-- Abbreviation with tooltip --&gt;</span>
+<span class="t">&lt;abbr</span> <span class="a">title</span>=<span class="v">"HyperText Markup Language"</span><span class="t">&gt;</span>
+  HTML
+<span class="t">&lt;/abbr&gt;</span>
+
+<span class="c">&lt;!-- Semantic date --&gt;</span>
+<span class="t">&lt;time</span> <span class="a">datetime</span>=<span class="v">"2026-05-23"</span><span class="t">&gt;</span>
+  May 23
+<span class="t">&lt;/time&gt;</span>
+
+<span class="c">&lt;!-- Quotation --&gt;</span>
+<span class="t">&lt;q&gt;</span>Inline quote here<span class="t">&lt;/q&gt;</span></div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════ 12 HEAD & META -->
+  <div class="cat" id="head">
+    <span class="cat-num">12</span>
+    <h2>Head & Meta Tags</h2>
+    <span class="cat-desc">Inside &lt;head&gt; only. Invisible to users — controls browser, SEO, fonts.</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-label">Required Meta Tags</div>
+      <div class="card-desc">These 3 are mandatory in every page you build.</div>
+      <div class="code"><span class="t">&lt;head&gt;</span>
+  <span class="c">&lt;!-- Character encoding --&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a">charset</span>=<span class="v">"UTF-8"</span><span class="t">&gt;</span>
+
+  <span class="c">&lt;!-- Responsive on mobile --&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a">name</span>=<span class="v">"viewport"</span>
+        <span class="a">content</span>=<span class="v">"width=device-width,
+                 initial-scale=1.0"</span><span class="t">&gt;</span>
+
+  <span class="c">&lt;!-- Browser tab title --&gt;</span>
+  <span class="t">&lt;title&gt;</span>Page — Site Name<span class="t">&lt;/title&gt;</span>
+<span class="t">&lt;/head&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">SEO Meta Tags</div>
+      <div class="card-desc">Help search engines understand your page. description shows in Google results.</div>
+      <div class="code"><span class="t">&lt;meta</span> <span class="a">name</span>=<span class="v">"description"</span>
+      <span class="a">content</span>=<span class="v">"Page description for Google"</span><span class="t">&gt;</span>
+
+<span class="t">&lt;meta</span> <span class="a">name</span>=<span class="v">"keywords"</span>
+      <span class="a">content</span>=<span class="v">"python, fastapi, web"</span><span class="t">&gt;</span>
+
+<span class="t">&lt;meta</span> <span class="a">name</span>=<span class="v">"author"</span>
+      <span class="a">content</span>=<span class="v">"Your Name"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- Don't index this page --&gt;</span>
+<span class="t">&lt;meta</span> <span class="a">name</span>=<span class="v">"robots"</span>
+      <span class="a">content</span>=<span class="v">"noindex, nofollow"</span><span class="t">&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">CSS & JavaScript</div>
+      <div class="card-desc">defer = load JS after HTML parses. async = load JS without blocking.</div>
+      <div class="code"><span class="c">&lt;!-- External stylesheet --&gt;</span>
+<span class="t">&lt;link</span> <span class="a">rel</span>=<span class="v">"stylesheet"</span>
+      <span class="a">href</span>=<span class="v">"style.css"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- Inline CSS --&gt;</span>
+<span class="t">&lt;style&gt;</span>
+  body { font-family: sans-serif; }
+<span class="t">&lt;/style&gt;</span>
+
+<span class="c">&lt;!-- JS: defer (runs after HTML ready) --&gt;</span>
+<span class="t">&lt;script</span> <span class="a">src</span>=<span class="v">"app.js"</span> <span class="a">defer</span><span class="t">&gt;&lt;/script&gt;</span>
+
+<span class="c">&lt;!-- JS: async (runs when downloaded) --&gt;</span>
+<span class="t">&lt;script</span> <span class="a">src</span>=<span class="v">"analytics.js"</span> <span class="a">async</span><span class="t">&gt;&lt;/script&gt;</span>
+
+<span class="c">&lt;!-- Inline JS --&gt;</span>
+<span class="t">&lt;script&gt;</span>
+  console.log('Hello');
+<span class="t">&lt;/script&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Favicon & Icons</div>
+      <div class="card-desc">The small icon in the browser tab. Multiple sizes for different devices.</div>
+      <div class="code"><span class="c">&lt;!-- Basic favicon --&gt;</span>
+<span class="t">&lt;link</span> <span class="a">rel</span>=<span class="v">"icon"</span>
+      <span class="a">href</span>=<span class="v">"/favicon.ico"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- PNG favicon (modern) --&gt;</span>
+<span class="t">&lt;link</span> <span class="a">rel</span>=<span class="v">"icon"</span>
+      <span class="a">type</span>=<span class="v">"image/png"</span>
+      <span class="a">href</span>=<span class="v">"/icon.png"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- Apple touch icon --&gt;</span>
+<span class="t">&lt;link</span> <span class="a">rel</span>=<span class="v">"apple-touch-icon"</span>
+      <span class="a">href</span>=<span class="v">"/apple-icon.png"</span><span class="t">&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Google Fonts</div>
+      <div class="card-desc">Load custom fonts from Google. preconnect speeds up the connection.</div>
+      <div class="code"><span class="t">&lt;link</span> <span class="a">rel</span>=<span class="v">"preconnect"</span>
+      <span class="a">href</span>=<span class="v">"https://fonts.googleapis.com"</span><span class="t">&gt;</span>
+<span class="t">&lt;link</span> <span class="a">rel</span>=<span class="v">"preconnect"</span>
+      <span class="a">href</span>=<span class="v">"https://fonts.gstatic.com"</span>
+      <span class="a">crossorigin</span><span class="t">&gt;</span>
+<span class="t">&lt;link</span> <span class="a">href</span>=<span class="v">"https://fonts.googleapis.com/
+css2?family=Sora:wght@400;700
+&display=swap"</span>
+      <span class="a">rel</span>=<span class="v">"stylesheet"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- Then use in CSS --&gt;</span>
+<span class="t">&lt;style&gt;</span>
+  body { font-family: 'Sora', sans-serif; }
+<span class="t">&lt;/style&gt;</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">CDN Libraries</div>
+      <div class="card-desc">Load frameworks directly from a CDN — no npm or build step needed.</div>
+      <div class="code"><span class="c">&lt;!-- Pico CSS --&gt;</span>
+<span class="t">&lt;link</span> <span class="a">rel</span>=<span class="v">"stylesheet"</span>
+      <span class="a">href</span>=<span class="v">"https://cdn.jsdelivr.net/npm/
+@picocss/pico@2/css/pico.min.css"</span><span class="t">&gt;</span>
+
+<span class="c">&lt;!-- HTMX --&gt;</span>
+<span class="t">&lt;script</span> <span class="a">src</span>=<span class="v">"https://unpkg.com/
+htmx.org@2"</span> <span class="a">defer</span><span class="t">&gt;&lt;/script&gt;</span>
+
+<span class="c">&lt;!-- Alpine.js --&gt;</span>
+<span class="t">&lt;script</span> <span class="a">src</span>=<span class="v">"https://cdn.jsdelivr.net/
+npm/alpinejs@3/dist/cdn.min.js"</span>
+        <span class="a">defer</span><span class="t">&gt;&lt;/script&gt;</span>
+
+<span class="c">&lt;!-- Handsontable --&gt;</span>
+<span class="t">&lt;link</span> <span class="a">rel</span>=<span class="v">"stylesheet"</span> <span class="a">href</span>=<span class="v">"https://cdn.
+jsdelivr.net/npm/handsontable/dist/
+handsontable.full.min.css"</span><span class="t">&gt;</span>
+<span class="t">&lt;script</span> <span class="a">src</span>=<span class="v">"https://cdn.jsdelivr.net/npm/
+handsontable/dist/handsontable.full.min.js"</span><span class="t">&gt;</span>
+<span class="t">&lt;/script&gt;</span></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  // Highlight active nav pill on scroll
+  const sections = document.querySelectorAll('.cat[id]');
+  const pills = document.querySelectorAll('.pill');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        pills.forEach(p => p.style.color = '');
+        pills.forEach(p => p.style.borderColor = '');
+        const active = document.querySelector(`.pill[href="#${e.target.id}"]`);
+        if (active) {
+          active.style.color = 'var(--accent)';
+          active.style.borderColor = 'var(--accent)';
+        }
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

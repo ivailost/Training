@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Reference — Practical Elements</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <style>
+    :root {
+      --section-gap: 3rem;
+      --tag-bg: #1e293b;
+      --tag-color: #7dd3fc;
+      --attr-color: #86efac;
+      --value-color: #fda4af;
+      --comment-color: #94a3b8;
+    }
+
+    body { padding-bottom: 4rem; }
+
+    /* Section labels */
+    .section-label {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tag-color);
+      font-family: monospace;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .reference-section {
+      border-left: 3px solid var(--pico-primary);
+      padding-left: 1.5rem;
+      margin-bottom: var(--section-gap);
+    }
+
+    .reference-section h2 {
+      margin-top: 0;
+    }
+
+    /* Code tag display */
+    code.tag {
+      background: var(--tag-bg);
+      color: var(--tag-color);
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+
+    /* Demo boxes */
+    .demo-box {
+      background: color-mix(in srgb, var(--pico-background-color) 95%, var(--pico-primary));
+      border: 1px solid var(--pico-muted-border-color);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: var(--pico-muted-color);
+      font-style: italic;
+      margin-top: 0.25rem;
+    }
+
+    /* Table of contents */
+    #toc {
+      position: sticky;
+      top: 1rem;
+    }
+
+    #toc a {
+      display: block;
+      font-size: 0.85rem;
+      padding: 0.2rem 0;
+      text-decoration: none;
+      color: var(--pico-muted-color);
+      border-left: 2px solid transparent;
+      padding-left: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    #toc a:hover {
+      color: var(--pico-primary);
+      border-left-color: var(--pico-primary);
+      padding-left: 0.75rem;
+    }
+
+    .toc-title {
+      font-weight: bold;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+      color: var(--pico-muted-color);
+    }
+
+    /* Grid layout */
+    .page-layout {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .page-layout { grid-template-columns: 1fr; }
+      #toc { display: none; }
+    }
+
+    /* Progress bar demo */
+    progress { width: 100%; }
+
+    /* Keyboard key styling */
+    kbd {
+      background: var(--tag-bg);
+      color: #e2e8f0;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      border: 1px solid #334155;
+      box-shadow: 0 2px 0 #0f172a;
+    }
+
+    /* Details/summary styling */
+    details { margin: 0.5rem 0; }
+
+    /* Color swatch */
+    .swatch {
+      display: inline-block;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-right: 0.25rem;
+    }
+
+    hr.section-divider {
+      margin: var(--section-gap) 0;
+      border-color: var(--pico-muted-border-color);
+    }
+  </style>
+</head>
+<body>
+
+<header style="background: var(--pico-card-background-color); border-bottom: 1px solid var(--pico-muted-border-color); padding: 1rem 2rem; margin-bottom: 0;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <h1 style="margin: 0; font-size: 1.5rem;">📄 HTML Practical Reference</h1>
+    <p style="margin: 0; color: var(--pico-muted-color); font-size: 0.9rem;">Every element you'll actually use in a professional web app — nothing you won't.</p>
+  </div>
+</header>
+
+<div class="page-layout">
+
+  <!-- TABLE OF CONTENTS -->
+  <aside>
+    <nav id="toc">
+      <div class="toc-title">Contents</div>
+      <a href="#structure">Page Structure</a>
+      <a href="#text">Text & Typography</a>
+      <a href="#lists">Lists</a>
+      <a href="#links">Links & Navigation</a>
+      <a href="#images">Images & Media</a>
+      <a href="#tables">Tables</a>
+      <a href="#forms">Forms & Inputs</a>
+      <a href="#layout">Layout & Containers</a>
+      <a href="#interactive">Interactive Elements</a>
+      <a href="#semantic">Semantic Elements</a>
+      <a href="#inline">Inline Text Elements</a>
+      <a href="#meta">Head & Meta</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- ===================== PAGE STRUCTURE ===================== -->
+    <section class="reference-section" id="structure">
+      <span class="section-label">01</span>
+      <h2>Page Structure</h2>
+      <p>These are the skeleton of every HTML page. You write these once and they never change much.</p>
+
+      <div class="demo-box">
+<pre><code>&lt;!DOCTYPE html&gt;               <span style="color:var(--comment-color)">← Always first line. Tells browser this is HTML5.</span>
+&lt;html lang="en"&gt;              <span style="color:var(--comment-color)">← Root element. lang is important for accessibility.</span>
+
+  &lt;head&gt;                      <span style="color:var(--comment-color)">← Invisible config. Not shown on page.</span>
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;  <span style="color:var(--comment-color)">← Appears in browser tab.</span>
+    &lt;link rel="stylesheet" href="style.css"&gt;
+    &lt;script src="app.js"&gt;&lt;/script&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;                      <span style="color:var(--comment-color)">← Everything visible goes here.</span>
+    &lt;header&gt;...&lt;/header&gt;
+    &lt;main&gt;...&lt;/main&gt;
+    &lt;footer&gt;...&lt;/footer&gt;
+  &lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+      </div>
+    </section>
+
+    <!-- ===================== TEXT & TYPOGRAPHY ===================== -->
+    <section class="reference-section" id="text">
+      <span class="section-label">02</span>
+      <h2>Text &amp; Typography</h2>
+
+      <div class="demo-box">
+        <h1>h1 — Page Title (one per page)</h1>
+        <h2>h2 — Section Heading</h2>
+        <h3>h3 — Sub-section Heading</h3>
+        <h4>h4 — Minor Heading</h4>
+        <h5>h5 — Small Heading</h5>
+        <h6>h6 — Smallest Heading</h6>
+        <p>This is a paragraph <code class="tag">&lt;p&gt;</code>. The most common text element. Use it for any block of readable text. Always wrap body text in a paragraph tag.</p>
+        <p><strong>strong</strong> — bold, important text. <em>em</em> — italic, emphasis. <mark>mark</mark> — highlighted text. <small>small</small> — fine print or secondary info.</p>
+        <blockquote>This is a blockquote — used for pull quotes, testimonials, or cited text from another source.</blockquote>
+        <p class="note">↑ Use h1 → h2 → h3 in order. Never skip levels for styling purposes — use CSS for that.</p>
+      </div>
+    </section>
+
+    <!-- ===================== LISTS ===================== -->
+    <section class="reference-section" id="lists">
+      <span class="section-label">03</span>
+      <h2>Lists</h2>
+
+      <div class="demo-box">
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem;">
+          <div>
+            <strong><code class="tag">&lt;ul&gt;</code> — Unordered</strong>
+            <ul>
+              <li>Apples</li>
+              <li>Bananas</li>
+              <li>Cherries</li>
+            </ul>
+          </div>
+          <div>
+            <strong><code class="tag">&lt;ol&gt;</code> — Ordered</strong>
+            <ol>
+              <li>First step</li>
+              <li>Second step</li>
+              <li>Third step</li>
+            </ol>
+          </div>
+          <div>
+            <strong><code class="tag">&lt;dl&gt;</code> — Definition</strong>
+            <dl>
+              <dt>FastAPI</dt>
+              <dd>Python web framework</dd>
+              <dt>HTMX</dt>
+              <dd>HTML extension library</dd>
+            </dl>
+          </div>
+        </div>
+        <p class="note">↑ dl (definition list) is great for key-value pairs like settings, metadata, or glossaries.</p>
+      </div>
+    </section>
+
+    <!-- ===================== LINKS & NAVIGATION ===================== -->
+    <section class="reference-section" id="links">
+      <span class="section-label">04</span>
+      <h2>Links &amp; Navigation</h2>
+
+      <div class="demo-box">
+<pre><code><span style="color:var(--tag-color)">&lt;a</span> <span style="color:var(--attr-color)">href</span>=<span style="color:var(--value-color)">"https://example.com"</span><span style="color:var(--tag-color)">&gt;</span>External link<span style="color:var(--tag-color)">&lt;/a&gt;</span>
+<span style="color:var(--tag-color)">&lt;a</span> <span style="color:var(--attr-color)">href</span>=<span style="color:var(--value-color)">"https://example.com"</span> <span style="color:var(--attr-color)">target</span>=<span style="color:var(--value-color)">"_blank"</span><span style="color:var(--tag-color)">&gt;</span>Opens in new tab<span style="color:var(--tag-color)">&lt;/a&gt;</span>
+<span style="color:var(--tag-color)">&lt;a</span> <span style="color:var(--attr-color)">href</span>=<span style="color:var(--value-color)">"#section-id"</span><span style="color:var(--tag-color)">&gt;</span>Jump to section on same page<span style="color:var(--tag-color)">&lt;/a&gt;</span>
+<span style="color:var(--tag-color)">&lt;a</span> <span style="color:var(--attr-color)">href</span>=<span style="color:var(--value-color)">"mailto:you@email.com"</span><span style="color:var(--tag-color)">&gt;</span>Email link<span style="color:var(--tag-color)">&lt;/a&gt;</span>
+<span style="color:var(--tag-color)">&lt;a</span> <span style="color:var(--attr-color)">href</span>=<span style="color:var(--value-color)">"tel:+15551234567"</span><span style="color:var(--tag-color)">&gt;</span>Phone link<span style="color:var(--tag-color)">&lt;/a&gt;</span></code></pre>
+
+        <hr>
+        <strong>Navigation block:</strong>
+<pre><code><span style="color:var(--tag-color)">&lt;nav&gt;</span>
+  <span style="color:var(--tag-color)">&lt;ul&gt;</span>
+    <span style="color:var(--tag-color)">&lt;li&gt;&lt;a</span> <span style="color:var(--attr-color)">href</span>=<span style="color:var(--value-color)">"/"</span><span style="color:var(--tag-color)">&gt;</span>Home<span style="color:var(--tag-color)">&lt;/a&gt;&lt;/li&gt;</span>
+    <span style="color:var(--tag-color)">&lt;li&gt;&lt;a</span> <span style="color:var(--attr-color)">href</span>=<span style="color:var(--value-color)">"/users"</span><span style="color:var(--tag-color)">&gt;</span>Users<span style="color:var(--tag-color)">&lt;/a&gt;&lt;/li&gt;</span>
+    <span style="color:var(--tag-color)">&lt;li&gt;&lt;a</span> <span style="color:var(--attr-color)">href</span>=<span style="color:var(--value-color)">"/reports"</span><span style="color:var(--tag-color)">&gt;</span>Reports<span style="color:var(--tag-color)">&lt;/a&gt;&lt;/li&gt;</span>
+  <span style="color:var(--tag-color)">&lt;/ul&gt;</span>
+<span style="color:var(--tag-color)">&lt;/nav&gt;</span></code></pre>
+        <p class="note">↑ Pico CSS automatically styles nav + ul into a horizontal navigation bar.</p>
+      </div>
+    </section>
+
+    <!-- ===================== IMAGES & MEDIA ===================== -->
+    <section class="reference-section" id="images">
+      <span class="section-label">05</span>
+      <h2>Images &amp; Media</h2>
+
+      <div class="demo-box">
+<pre><code><span style="color:var(--comment-color)"><!-- Basic image --></span>
+<span style="color:var(--tag-color)">&lt;img</span> <span style="color:var(--attr-color)">src</span>=<span style="color:var(--value-color)">"photo.jpg"</span> <span style="color:var(--attr-color)">alt</span>=<span style="color:var(--value-color)">"Description of image"</span> <span style="color:var(--attr-color)">width</span>=<span style="color:var(--value-color)">"300"</span><span style="color:var(--tag-color)">&gt;</span>
+
+<span style="color:var(--comment-color)"><!-- Responsive image that fills its container --></span>
+<span style="color:var(--tag-color)">&lt;img</span> <span style="color:var(--attr-color)">src</span>=<span style="color:var(--value-color)">"photo.jpg"</span> <span style="color:var(--attr-color)">alt</span>=<span style="color:var(--value-color)">"Description"</span> <span style="color:var(--attr-color)">style</span>=<span style="color:var(--value-color)">"width:100%"</span><span style="color:var(--tag-color)">&gt;</span>
+
+<span style="color:var(--comment-color)"><!-- Image with caption --></span>
+<span style="color:var(--tag-color)">&lt;figure&gt;</span>
+  <span style="color:var(--tag-color)">&lt;img</span> <span style="color:var(--attr-color)">src</span>=<span style="color:var(--value-color)">"chart.png"</span> <span style="color:var(--attr-color)">alt</span>=<span style="color:var(--value-color)">"Sales chart"</span><span style="color:var(--tag-color)">&gt;</span>
+  <span style="color:var(--tag-color)">&lt;figcaption&gt;</span>Q3 Sales Results<span style="color:var(--tag-color)">&lt;/figcaption&gt;</span>
+<span style="color:var(--tag-color)">&lt;/figure&gt;</span>
+
+<span style="color:var(--comment-color)"><!-- Video --></span>
+<span style="color:var(--tag-color)">&lt;video</span> <span style="color:var(--attr-color)">src</span>=<span style="color:var(--value-color)">"video.mp4"</span> <span style="color:var(--attr-color)">controls</span> <span style="color:var(--attr-color)">width</span>=<span style="color:var(--value-color)">"100%"</span><span style="color:var(--tag-color)">&gt;&lt;/video&gt;</span>
+
+<span style="color:var(--comment-color)"><!-- Audio --></span>
+<span style="color:var(--tag-color)">&lt;audio</span> <span style="color:var(--attr-color)">src</span>=<span style="color:var(--value-color)">"audio.mp3"</span> <span style="color:var(--attr-color)">controls</span><span style="color:var(--tag-color)">&gt;&lt;/audio&gt;</span>
+
+<span style="color:var(--comment-color)"><!-- Embed another webpage or PDF --></span>
+<span style="color:var(--tag-color)">&lt;iframe</span> <span style="color:var(--attr-color)">src</span>=<span style="color:var(--value-color)">"https://example.com"</span> <span style="color:var(--attr-color)">width</span>=<span style="color:var(--value-color)">"100%"</span> <span style="color:var(--attr-color)">height</span>=<span style="color:var(--value-color)">"400"</span><span style="color:var(--tag-color)">&gt;&lt;/iframe&gt;</span></code></pre>
+        <p class="note">↑ Always include alt text on images — required for accessibility and SEO.</p>
+      </div>
+    </section>
+
+    <!-- ===================== TABLES ===================== -->
+    <section class="reference-section" id="tables">
+      <span class="section-label">06</span>
+      <h2>Tables</h2>
+      <p>For displaying structured data. Not for page layout.</p>
+
+      <div class="demo-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>John Smith</td>
+              <td>Admin</td>
+              <td><mark>Active</mark></td>
+              <td><a href="#">Edit</a> · <a href="#">Delete</a></td>
+            </tr>
+            <tr>
+              <td>Jane Doe</td>
+              <td>Editor</td>
+              <td><mark>Active</mark></td>
+              <td><a href="#">Edit</a> · <a href="#">Delete</a></td>
+            </tr>
+            <tr>
+              <td>Bob Jones</td>
+              <td>Viewer</td>
+              <td>Inactive</td>
+              <td><a href="#">Edit</a> · <a href="#">Delete</a></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4"><small>3 users total</small></td>
+            </tr>
+          </tfoot>
+        </table>
+
+<pre><code><span style="color:var(--tag-color)">&lt;table&gt;</span>
+  <span style="color:var(--tag-color)">&lt;thead&gt;</span>                          <span style="color:var(--comment-color)">← Header row(s)</span>
+    <span style="color:var(--tag-color)">&lt;tr&gt;</span>                            <span style="color:var(--comment-color)">← Table row</span>
+      <span style="color:var(--tag-color)">&lt;th&gt;</span>Name<span style="color:var(--tag-color)">&lt;/th&gt;</span>                   <span style="color:var(--comment-color)">← Header cell (bold)</span>
+      <span style="color:var(--tag-color)">&lt;th&gt;</span>Role<span style="color:var(--tag-color)">&lt;/th&gt;</span>
+    <span style="color:var(--tag-color)">&lt;/tr&gt;</span>
+  <span style="color:var(--tag-color)">&lt;/thead&gt;</span>
+  <span style="color:var(--tag-color)">&lt;tbody&gt;</span>                          <span style="color:var(--comment-color)">← Data rows</span>
+    <span style="color:var(--tag-color)">&lt;tr&gt;</span>
+      <span style="color:var(--tag-color)">&lt;td&gt;</span>John Smith<span style="color:var(--tag-color)">&lt;/td&gt;</span>             <span style="color:var(--comment-color)">← Data cell</span>
+      <span style="color:var(--tag-color)">&lt;td&gt;</span>Admin<span style="color:var(--tag-color)">&lt;/td&gt;</span>
+    <span style="color:var(--tag-color)">&lt;/tr&gt;</span>
+  <span style="color:var(--tag-color)">&lt;/tbody&gt;</span>
+  <span style="color:var(--tag-color)">&lt;tfoot&gt;</span>                          <span style="color:var(--comment-color)">← Footer row (totals, counts)</span>
+    <span style="color:var(--tag-color)">&lt;tr&gt;&lt;td</span> <span style="color:var(--attr-color)">colspan</span>=<span style="color:var(--value-color)">"2"</span><span style="color:var(--tag-color)">&gt;</span>2 users<span style="color:var(--tag-color)">&lt;/td&gt;&lt;/tr&gt;</span>
+  <span style="color:var(--tag-color)">&lt;/tfoot&gt;</span>
+<span style="color:var(--tag-color)">&lt;/table&gt;</span></code></pre>
+      </div>
+    </section>
+
+    <!-- ===================== FORMS ===================== -->
+    <section class="reference-section" id="forms">
+      <span class="section-label">07</span>
+      <h2>Forms &amp; Inputs</h2>
+      <p>The most important section for any web app. These are how users give you data.</p>
+
+      <div class="demo-box">
+        <form onsubmit="return false;">
+
+          <label for="text-input">Text Input
+            <input type="text" id="text-input" name="name" placeholder="John Smith">
+          </label>
+
+          <label for="email-input">Email Input
+            <input type="email" id="email-input" name="email" placeholder="you@example.com">
+          </label>
+
+          <label for="password-input">Password Input
+            <input type="password" id="password-input" name="password" placeholder="••••••••">
+          </label>
+
+          <label for="number-input">Number Input
+            <input type="number" id="number-input" name="age" min="0" max="120" placeholder="30">
+          </label>
+
+          <label for="date-input">Date Input
+            <input type="date" id="date-input" name="date">
+          </label>
+
+          <label for="search-input">Search Input
+            <input type="search" id="search-input" name="search" placeholder="Search...">
+          </label>
+
+          <label for="tel-input">Phone Input
+            <input type="tel" id="tel-input" name="phone" placeholder="+1 555 000 0000">
+          </label>
+
+          <label for="url-input">URL Input
+            <input type="url" id="url-input" name="website" placeholder="https://example.com">
+          </label>
+
+          <label for="textarea">Textarea — Multi-line text
+            <textarea id="textarea" name="notes" rows="3" placeholder="Enter notes here..."></textarea>
+          </label>
+
+          <label for="select">Select Dropdown
+            <select id="select" name="role">
+              <option value="">Choose a role...</option>
+              <option value="admin">Admin</option>
+              <option value="editor">Editor</option>
+              <option value="viewer">Viewer</option>
+            </select>
+          </label>
+
+          <label for="range">Range Slider
+            <input type="range" id="range" name="priority" min="0" max="100" value="50">
+          </label>
+
+          <label for="color">Color Picker
+            <input type="color" id="color" name="color" value="#3b82f6">
+          </label>
+
+          <label for="file">File Upload
+            <input type="file" id="file" name="upload">
+          </label>
+
+          <fieldset>
+            <legend>Checkboxes — pick many</legend>
+            <label><input type="checkbox" name="notify" value="email"> Email notifications</label>
+            <label><input type="checkbox" name="notify" value="sms"> SMS notifications</label>
+            <label><input type="checkbox" name="notify" value="push" checked> Push notifications</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Radio buttons — pick one</legend>
+            <label><input type="radio" name="plan" value="free"> Free plan</label>
+            <label><input type="radio" name="plan" value="pro"> Pro plan</label>
+            <label><input type="radio" name="plan" value="enterprise"> Enterprise plan</label>
+          </fieldset>
+
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+            <button type="submit">Submit (primary)</button>
+            <button type="reset" class="secondary">Reset (secondary)</button>
+            <button type="button" class="contrast">Contrast button</button>
+            <button type="button" disabled>Disabled button</button>
+          </div>
+
+        </form>
+
+        <p class="note">↑ With Pico CSS, wrapping an input inside a label automatically styles it. No classes needed.</p>
+      </div>
+
+      <h3>Hidden & Special Inputs</h3>
+      <div class="demo-box">
+<pre><code><span style="color:var(--comment-color)"><!-- Hidden field — sends data without showing it to user --></span>
+<span style="color:var(--tag-color)">&lt;input</span> <span style="color:var(--attr-color)">type</span>=<span style="color:var(--value-color)">"hidden"</span> <span style="color:var(--attr-color)">name</span>=<span style="color:var(--value-color)">"user_id"</span> <span style="color:var(--attr-color)">value</span>=<span style="color:var(--value-color)">"42"</span><span style="color:var(--tag-color)">&gt;</span>
+
+<span style="color:var(--comment-color)"><!-- Readonly — shows value but user can't edit it --></span>
+<span style="color:var(--tag-color)">&lt;input</span> <span style="color:var(--attr-color)">type</span>=<span style="color:var(--value-color)">"text"</span> <span style="color:var(--attr-color)">value</span>=<span style="color:var(--value-color)">"Read only value"</span> <span style="color:var(--attr-color)">readonly</span><span style="color:var(--tag-color)">&gt;</span>
+
+<span style="color:var(--comment-color)"><!-- Required field validation --></span>
+<span style="color:var(--tag-color)">&lt;input</span> <span style="color:var(--attr-color)">type</span>=<span style="color:var(--value-color)">"text"</span> <span style="color:var(--attr-color)">name</span>=<span style="color:var(--value-color)">"name"</span> <span style="color:var(--attr-color)">required</span><span style="color:var(--tag-color)">&gt;</span>
+
+<span style="color:var(--comment-color)"><!-- Pattern validation --></span>
+<span style="color:var(--tag-color)">&lt;input</span> <span style="color:var(--attr-color)">type</span>=<span style="color:var(--value-color)">"text"</span> <span style="color:var(--attr-color)">pattern</span>=<span style="color:var(--value-color)">"[A-Za-z]{3}"</span> <span style="color:var(--attr-color)">title</span>=<span style="color:var(--value-color)">"3 letters only"</span><span style="color:var(--tag-color)">&gt;</span>
+
+<span style="color:var(--comment-color)"><!-- Autocomplete suggestions --></span>
+<span style="color:var(--tag-color)">&lt;input</span> <span style="color:var(--attr-color)">list</span>=<span style="color:var(--value-color)">"cities"</span> <span style="color:var(--attr-color)">name</span>=<span style="color:var(--value-color)">"city"</span><span style="color:var(--tag-color)">&gt;</span>
+<span style="color:var(--tag-color)">&lt;datalist</span> <span style="color:var(--attr-color)">id</span>=<span style="color:var(--value-color)">"cities"</span><span style="color:var(--tag-color)">&gt;</span>
+  <span style="color:var(--tag-color)">&lt;option</span> <span style="color:var(--attr-color)">value</span>=<span style="color:var(--value-color)">"New York"</span><span style="color:var(--tag-color)">&gt;</span>
+  <span style="color:var(--tag-color)">&lt;option</span> <span style="color:var(--attr-color)">value</span>=<span style="color:var(--value-color)">"London"</span><span style="color:var(--tag-color)">&gt;</span>
+  <span style="color:var(--tag-color)">&lt;option</span> <span style="color:var(--attr-color)">value</span>=<span style="color:var(--value-color)">"Tokyo"</span><span style="color:var(--tag-color)">&gt;</span>
+<span style="color:var(--tag-color)">&lt;/datalist&gt;</span></code></pre>
+      </div>
+    </section>
+
+    <!-- ===================== LAYOUT ===================== -->
+    <section class="reference-section" id="layout">
+      <span class="section-label">08</span>
+      <h2>Layout &amp; Containers</h2>
+
+      <div class="demo-box">
+<pre><code><span style="color:var(--comment-color)"><!-- div: generic block container. Your main layout tool. --></span>
+<span style="color:var(--tag-color)">&lt;div</span> <span style="color:var(--attr-color)">class</span>=<span style="color:var(--value-color)">"container"</span><span style="color:var(--tag-color)">&gt;</span>...<span style="color:var(--tag-color)">&lt;/div&gt;</span>
+
+<span style="color:var(--comment-color)"><!-- span: generic inline container. For styling part of text. --></span>
+<span style="color:var(--tag-color)">&lt;p&gt;</span>Price: <span style="color:var(--tag-color)">&lt;span</span> <span style="color:var(--attr-color)">style</span>=<span style="color:var(--value-color)">"color:green"</span><span style="color:var(--tag-color)">&gt;</span>$49.99<span style="color:var(--tag-color)">&lt;/span&gt;&lt;/p&gt;</span>
+
+<span style="color:var(--comment-color)"><!-- Pico CSS grid — just add to a div --></span>
+<span style="color:var(--tag-color)">&lt;div</span> <span style="color:var(--attr-color)">class</span>=<span style="color:var(--value-color)">"grid"</span><span style="color:var(--tag-color)">&gt;</span>
+  <span style="color:var(--tag-color)">&lt;div&gt;</span>Column 1<span style="color:var(--tag-color)">&lt;/div&gt;</span>
+  <span style="color:var(--tag-color)">&lt;div&gt;</span>Column 2<span style="color:var(--tag-color)">&lt;/div&gt;</span>
+  <span style="color:var(--tag-color)">&lt;div&gt;</span>Column 3<span style="color:var(--tag-color)">&lt;/div&gt;</span>
+<span style="color:var(--tag-color)">&lt;/div&gt;</span>
+
+<span style="color:var(--comment-color)"><!-- Pico CSS card --></span>
+<span style="color:var(--tag-color)">&lt;article&gt;</span>
+  <span style="color:var(--tag-color)">&lt;header&gt;</span>Card Title<span style="color:var(--tag-color)">&lt;/header&gt;</span>
+  Card content here.
+  <span style="color:var(--tag-color)">&lt;footer&gt;</span>Card footer<span style="color:var(--tag-color)">&lt;/footer&gt;</span>
+<span style="color:var(--tag-color)">&lt;/article&gt;</span>
+
+<span style="color:var(--comment-color)"><!-- Horizontal rule — visual divider --></span>
+<span style="color:var(--tag-color)">&lt;hr&gt;</span></code></pre>
+
+        <p><strong>Live Pico grid example:</strong></p>
+        <div class="grid">
+          <article>
+            <header>Card One</header>
+            Column 1 content goes here.
+            <footer><small>Footer</small></footer>
+          </article>
+          <article>
+            <header>Card Two</header>
+            Column 2 content goes here.
+            <footer><small>Footer</small></footer>
+          </article>
+          <article>
+            <header>Card Three</header>
+            Column 3 content goes here.
+            <footer><small>Footer</small></footer>
+          </article>
+        </div>
+        <p class="note">↑ Just add class="grid" to a div — Pico handles equal columns automatically.</p>
+      </div>
+    </section>
+
+    <!-- ===================== INTERACTIVE ===================== -->
+    <section class="reference-section" id="interactive">
+      <span class="section-label">09</span>
+      <h2>Interactive Elements</h2>
+
+      <div class="demo-box">
+        <p><strong>Details / Summary — Native accordion, no JS needed:</strong></p>
+        <details>
+          <summary>Click to expand — How does billing work?</summary>
+          <p>You are billed monthly on the date you signed up. You can cancel anytime from your account settings.</p>
+        </details>
+        <details>
+          <summary>Can I change my plan?</summary>
+          <p>Yes, you can upgrade or downgrade at any time. Changes take effect immediately.</p>
+        </details>
+
+        <hr>
+        <p><strong>Dialog — Native modal, no JS library needed:</strong></p>
+        <button onclick="document.getElementById('demo-dialog').showModal()">Open Modal Dialog</button>
+        <dialog id="demo-dialog">
+          <article>
+            <header>
+              <h3>Modal Dialog</h3>
+            </header>
+            <p>This is a native HTML dialog. No JavaScript library needed — just one line of JS to open it.</p>
+            <footer>
+              <button onclick="document.getElementById('demo-dialog').close()">Close</button>
+            </footer>
+          </article>
+        </dialog>
+
+        <hr>
+        <p><strong>Progress bar:</strong></p>
+        <label>Upload progress:
+          <progress value="65" max="100"></progress>
+        </label>
+
+        <hr>
+        <p><strong>Meter — for gauges and ratings:</strong></p>
+        <label>Disk usage:
+          <meter value="0.7" min="0" max="1" low="0.3" high="0.8" optimum="0.2">70%</meter>
+        </label>
+      </div>
+
+<pre><code><span style="color:var(--comment-color)"><!-- Details/Summary: built-in accordion --></span>
+<span style="color:var(--tag-color)">&lt;details&gt;</span>
+  <span style="color:var(--tag-color)">&lt;summary&gt;</span>Click to expand<span style="color:var(--tag-color)">&lt;/summary&gt;</span>
+  Hidden content shown when expanded.
+<span style="color:var(--tag-color)">&lt;/details&gt;</span>
+
+<span style="color:var(--comment-color)"><!-- Dialog: built-in modal --></span>
+<span style="color:var(--tag-color)">&lt;dialog</span> <span style="color:var(--attr-color)">id</span>=<span style="color:var(--value-color)">"my-modal"</span><span style="color:var(--tag-color)">&gt;</span>
+  Modal content here
+  <span style="color:var(--tag-color)">&lt;button</span> <span style="color:var(--attr-color)">onclick</span>=<span style="color:var(--value-color)">"document.getElementById('my-modal').close()"</span><span style="color:var(--tag-color)">&gt;</span>Close<span style="color:var(--tag-color)">&lt;/button&gt;</span>
+<span style="color:var(--tag-color)">&lt;/dialog&gt;</span>
+<span style="color:var(--tag-color)">&lt;button</span> <span style="color:var(--attr-color)">onclick</span>=<span style="color:var(--value-color)">"document.getElementById('my-modal').showModal()"</span><span style="color:var(--tag-color)">&gt;</span>Open<span style="color:var(--tag-color)">&lt;/button&gt;</span>
+
+<span style="color:var(--comment-color)"><!-- Progress bar --></span>
+<span style="color:var(--tag-color)">&lt;progress</span> <span style="color:var(--attr-color)">value</span>=<span style="color:var(--value-color)">"65"</span> <span style="color:var(--attr-color)">max</span>=<span style="color:var(--value-color)">"100"</span><span style="color:var(--tag-color)">&gt;&lt;/progress&gt;</span></code></pre>
+    </section>
+
+    <!-- ===================== SEMANTIC ===================== -->
+    <section class="reference-section" id="semantic">
+      <span class="section-label">10</span>
+      <h2>Semantic Elements</h2>
+      <p>These tell the browser and screen readers what the content <em>means</em>, not just how it looks.</p>
+
+      <div class="demo-box">
+<pre><code><span style="color:var(--tag-color)">&lt;header&gt;</span>    <span style="color:var(--comment-color)">← Top of page or top of a card/article</span>
+<span style="color:var(--tag-color)">&lt;nav&gt;</span>       <span style="color:var(--comment-color)">← Navigation links</span>
+<span style="color:var(--tag-color)">&lt;main&gt;</span>      <span style="color:var(--comment-color)">← Primary content of the page (one per page)</span>
+<span style="color:var(--tag-color)">&lt;section&gt;</span>  <span style="color:var(--comment-color)">← A thematic grouping with a heading</span>
+<span style="color:var(--tag-color)">&lt;article&gt;</span>  <span style="color:var(--comment-color)">← Self-contained content (card, post, item)</span>
+<span style="color:var(--tag-color)">&lt;aside&gt;</span>    <span style="color:var(--comment-color)">← Sidebar or secondary content</span>
+<span style="color:var(--tag-color)">&lt;footer&gt;</span>   <span style="color:var(--comment-color)">← Bottom of page or bottom of a card/article</span>
+<span style="color:var(--tag-color)">&lt;time&gt;</span>     <span style="color:var(--comment-color)">← A date or time value</span>
+<span style="color:var(--tag-color)">&lt;address&gt;</span>  <span style="color:var(--comment-color)">← Contact information</span></code></pre>
+
+        <p><strong>Typical page structure:</strong></p>
+<pre><code><span style="color:var(--tag-color)">&lt;body&gt;</span>
+  <span style="color:var(--tag-color)">&lt;header&gt;</span>
+    <span style="color:var(--tag-color)">&lt;nav&gt;</span>...<span style="color:var(--tag-color)">&lt;/nav&gt;</span>
+  <span style="color:var(--tag-color)">&lt;/header&gt;</span>
+
+  <span style="color:var(--tag-color)">&lt;main&gt;</span>
+    <span style="color:var(--tag-color)">&lt;section&gt;</span>
+      <span style="color:var(--tag-color)">&lt;h2&gt;</span>Users<span style="color:var(--tag-color)">&lt;/h2&gt;</span>
+      <span style="color:var(--tag-color)">&lt;article&gt;</span>User card<span style="color:var(--tag-color)">&lt;/article&gt;</span>
+      <span style="color:var(--tag-color)">&lt;article&gt;</span>User card<span style="color:var(--tag-color)">&lt;/article&gt;</span>
+    <span style="color:var(--tag-color)">&lt;/section&gt;</span>
+    <span style="color:var(--tag-color)">&lt;aside&gt;</span>Sidebar<span style="color:var(--tag-color)">&lt;/aside&gt;</span>
+  <span style="color:var(--tag-color)">&lt;/main&gt;</span>
+
+  <span style="color:var(--tag-color)">&lt;footer&gt;</span>Copyright 2026<span style="color:var(--tag-color)">&lt;/footer&gt;</span>
+<span style="color:var(--tag-color)">&lt;/body&gt;</span></code></pre>
+      </div>
+    </section>
+
+    <!-- ===================== INLINE TEXT ===================== -->
+    <section class="reference-section" id="inline">
+      <span class="section-label">11</span>
+      <h2>Inline Text Elements</h2>
+      <p>Used inside paragraphs and headings to mark up specific words or phrases.</p>
+
+      <div class="demo-box">
+        <p><strong>strong</strong> — Bold, important. Use for genuinely important words.</p>
+        <p><em>em</em> — Italic, emphasis. Use for stress or titles.</p>
+        <p><mark>mark</mark> — Highlighted text. Great for search results.</p>
+        <p><code>code</code> — Inline code. For variable names, commands.</p>
+        <p><kbd>Ctrl</kbd> + <kbd>C</kbd> — Keyboard shortcut keys.</p>
+        <p><abbr title="HyperText Markup Language">HTML</abbr> — Abbreviation with tooltip on hover.</p>
+        <p><del>Deleted text</del> and <ins>inserted text</ins> — for showing changes.</p>
+        <p>H<sub>2</sub>O — subscript. E=mc<sup>2</sup> — superscript.</p>
+        <p><small>Small text — fine print, copyright, secondary info.</small></p>
+        <p><time datetime="2026-05-23">May 23, 2026</time> — semantic date.</p>
+      </div>
+    </section>
+
+    <!-- ===================== HEAD & META ===================== -->
+    <section class="reference-section" id="meta">
+      <span class="section-label">12</span>
+      <h2>Head &amp; Meta Tags</h2>
+      <p>These go inside <code class="tag">&lt;head&gt;</code> and control how your page behaves and is found.</p>
+
+      <div class="demo-box">
+<pre><code><span style="color:var(--tag-color)">&lt;head&gt;</span>
+  <span style="color:var(--comment-color)"><!-- Required --></span>
+  <span style="color:var(--tag-color)">&lt;meta</span> <span style="color:var(--attr-color)">charset</span>=<span style="color:var(--value-color)">"UTF-8"</span><span style="color:var(--tag-color)">&gt;</span>
+  <span style="color:var(--tag-color)">&lt;meta</span> <span style="color:var(--attr-color)">name</span>=<span style="color:var(--value-color)">"viewport"</span> <span style="color:var(--attr-color)">content</span>=<span style="color:var(--value-color)">"width=device-width, initial-scale=1.0"</span><span style="color:var(--tag-color)">&gt;</span>
+  <span style="color:var(--tag-color)">&lt;title&gt;</span>Page Title — Site Name<span style="color:var(--tag-color)">&lt;/title&gt;</span>
+
+  <span style="color:var(--comment-color)"><!-- SEO --></span>
+  <span style="color:var(--tag-color)">&lt;meta</span> <span style="color:var(--attr-color)">name</span>=<span style="color:var(--value-color)">"description"</span> <span style="color:var(--attr-color)">content</span>=<span style="color:var(--value-color)">"Page description for search engines"</span><span style="color:var(--tag-color)">&gt;</span>
+
+  <span style="color:var(--comment-color)"><!-- Favicon --></span>
+  <span style="color:var(--tag-color)">&lt;link</span> <span style="color:var(--attr-color)">rel</span>=<span style="color:var(--value-color)">"icon"</span> <span style="color:var(--attr-color)">href</span>=<span style="color:var(--value-color)">"/favicon.ico"</span><span style="color:var(--tag-color)">&gt;</span>
+
+  <span style="color:var(--comment-color)"><!-- CSS stylesheets --></span>
+  <span style="color:var(--tag-color)">&lt;link</span> <span style="color:var(--attr-color)">rel</span>=<span style="color:var(--value-color)">"stylesheet"</span> <span style="color:var(--attr-color)">href</span>=<span style="color:var(--value-color)">"style.css"</span><span style="color:var(--tag-color)">&gt;</span>
+
+  <span style="color:var(--comment-color)"><!-- JavaScript (defer = loads after HTML is ready) --></span>
+  <span style="color:var(--tag-color)">&lt;script</span> <span style="color:var(--attr-color)">src</span>=<span style="color:var(--value-color)">"app.js"</span> <span style="color:var(--attr-color)">defer</span><span style="color:var(--tag-color)">&gt;&lt;/script&gt;</span>
+
+  <span style="color:var(--comment-color)"><!-- Google Font example --></span>
+  <span style="color:var(--tag-color)">&lt;link</span> <span style="color:var(--attr-color)">rel</span>=<span style="color:var(--value-color)">"preconnect"</span> <span style="color:var(--attr-color)">href</span>=<span style="color:var(--value-color)">"https://fonts.googleapis.com"</span><span style="color:var(--tag-color)">&gt;</span>
+  <span style="color:var(--tag-color)">&lt;link</span> <span style="color:var(--attr-color)">href</span>=<span style="color:var(--value-color)">"https://fonts.googleapis.com/css2?family=Inter&display=swap"</span> <span style="color:var(--attr-color)">rel</span>=<span style="color:var(--value-color)">"stylesheet"</span><span style="color:var(--tag-color)">&gt;</span>
+<span style="color:var(--tag-color)">&lt;/head&gt;</span></code></pre>
+      </div>
+    </section>
+
+    <!-- QUICK REFERENCE CHEAT SHEET -->
+    <section class="reference-section" id="cheatsheet">
+      <span class="section-label">Quick Reference</span>
+      <h2>Cheat Sheet — What to Use When</h2>
+
+      <div class="demo-box">
+        <table>
+          <thead>
+            <tr><th>I need to...</th><th>Use this</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Show a page title</td><td><code class="tag">&lt;h1&gt;</code></td></tr>
+            <tr><td>Write a paragraph</td><td><code class="tag">&lt;p&gt;</code></td></tr>
+            <tr><td>Make a clickable link</td><td><code class="tag">&lt;a href=""&gt;</code></td></tr>
+            <tr><td>Show an image</td><td><code class="tag">&lt;img src="" alt=""&gt;</code></td></tr>
+            <tr><td>Display data in rows/columns</td><td><code class="tag">&lt;table&gt;</code></td></tr>
+            <tr><td>Collect user input</td><td><code class="tag">&lt;form&gt;</code> + <code class="tag">&lt;input&gt;</code></td></tr>
+            <tr><td>Let user pick from options</td><td><code class="tag">&lt;select&gt;</code></td></tr>
+            <tr><td>Multi-line text entry</td><td><code class="tag">&lt;textarea&gt;</code></td></tr>
+            <tr><td>A clickable button</td><td><code class="tag">&lt;button&gt;</code></td></tr>
+            <tr><td>Group elements for layout</td><td><code class="tag">&lt;div&gt;</code></td></tr>
+            <tr><td>Style part of a sentence</td><td><code class="tag">&lt;span&gt;</code></td></tr>
+            <tr><td>Show a popup/modal</td><td><code class="tag">&lt;dialog&gt;</code></td></tr>
+            <tr><td>Collapsible accordion</td><td><code class="tag">&lt;details&gt;</code> + <code class="tag">&lt;summary&gt;</code></td></tr>
+            <tr><td>Show loading/progress</td><td><code class="tag">&lt;progress&gt;</code></td></tr>
+            <tr><td>Bullet point list</td><td><code class="tag">&lt;ul&gt;</code> + <code class="tag">&lt;li&gt;</code></td></tr>
+            <tr><td>Numbered list</td><td><code class="tag">&lt;ol&gt;</code> + <code class="tag">&lt;li&gt;</code></td></tr>
+            <tr><td>Navigation menu</td><td><code class="tag">&lt;nav&gt;</code></td></tr>
+            <tr><td>Page top bar</td><td><code class="tag">&lt;header&gt;</code></td></tr>
+            <tr><td>Page bottom bar</td><td><code class="tag">&lt;footer&gt;</code></td></tr>
+            <tr><td>Main page content area</td><td><code class="tag">&lt;main&gt;</code></td></tr>
+            <tr><td>A card/widget</td><td><code class="tag">&lt;article&gt;</code></td></tr>
+            <tr><td>Sidebar</td><td><code class="tag">&lt;aside&gt;</code></td></tr>
+            <tr><td>Inline code display</td><td><code class="tag">&lt;code&gt;</code></td></tr>
+            <tr><td>A quote</td><td><code class="tag">&lt;blockquote&gt;</code></td></tr>
+            <tr><td>A dividing line</td><td><code class="tag">&lt;hr&gt;</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer style="text-align:center; padding: 2rem; color: var(--pico-muted-color); font-size: 0.85rem; border-top: 1px solid var(--pico-muted-border-color);">
+  HTML Practical Reference · Built with Pico CSS · No classes needed
+</footer>
+
+</body>
+</html>

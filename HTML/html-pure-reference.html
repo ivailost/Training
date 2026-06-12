@@ -1,0 +1,903 @@
+<!DOCTYPE html> <!-- All HTML documents must start with a document type declaration: <!DOCTYPE html> -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Page description for search engines">
+  <meta name="author" content="Your Name">
+  <meta name="robots" content="index, follow">
+  <title>Page Title — Site Name</title>
+
+  <!-- Your stylesheet goes here -->
+  <!-- <link rel="stylesheet" href="style.css"> -->
+<!-- Fluid viewport -->
+
+<!-- <link -->
+  <!-- rel="stylesheet" -->
+  <!-- href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.fluid.classless.min.css"> -->
+  
+  <!-- Favicon -->
+  <!-- <link rel="icon" href="/favicon.ico"> -->
+
+  <!-- Your scripts go here -->
+  <!-- <script src="app.js" defer></script> -->
+
+</head>
+<!-- The visible part of the HTML document is between <body> and </body> -->
+<body>
+
+
+  <!-- =====================================================
+       HEADER & NAVIGATION
+  ====================================================== -->
+
+  <header>
+
+    <!-- Main navigation -->
+    <nav>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/users">Users</a></li>
+        <li><a href="/reports">Reports</a></li>
+      </ul>
+    </nav>
+
+    <!-- Breadcrumb navigation -->
+    <nav aria-label="breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/users">Users</a></li>
+        <li>John Smith</li>
+      </ol>
+    </nav>
+
+  </header>
+
+
+  <!-- =====================================================
+       MAIN CONTENT
+  ====================================================== -->
+
+  <main>
+
+
+    <!-- ---------------------------------------------------
+         HEADINGS
+         - Use in order: h1 then h2 then h3 etc.
+         - Never skip levels just for visual size (use CSS)
+         - Only one h1 per page
+    ---------------------------------------------------- -->
+
+    <h1>h1 — Page title, one per page</h1>
+    <h2>h2 — Section heading</h2>
+    <h3>h3 — Sub-section heading</h3>
+    <h4>h4 — Minor heading</h4>
+    <h5>h5 — Small heading</h5>
+    <h6>h6 — Smallest heading</h6>
+
+
+    <!-- ---------------------------------------------------
+         PARAGRAPHS & TEXT
+    ---------------------------------------------------- -->
+
+    <!-- p: wrap all body text in paragraphs -->
+    <p>This is a paragraph. Always wrap body text in p tags.</p>
+
+    <!-- Inline text elements -->
+    <p>
+      <strong>strong — bold, important</strong>
+      <em>em — italic, emphasis</em>
+      <mark>mark — highlighted</mark>
+      <small>small — fine print</small>
+      <del>del — deleted / strikethrough</del>
+      <ins>ins — inserted / underlined</ins>
+      <b>b — bold, no meaning</b>
+      <i>i — italic, no meaning</i>
+      <u>u — underline, no meaning</u>
+    </p>
+
+    <!-- Sub, sup, abbr, cite, q, time -->
+    <p>
+      H<sub>2</sub>O — subscript
+      E=mc<sup>2</sup> — superscript
+      <abbr title="HyperText Markup Language">HTML</abbr> — abbreviation with hover tooltip
+      <cite>The Great Gatsby</cite> — book, film, or work title
+      <q>This is a short inline quotation</q>
+      <time datetime="2026-05-23">May 23, 2026</time> — semantic date
+    </p>
+
+    <!-- Code and technical text -->
+    <p>
+      <code>code — inline code snippet</code>
+      <kbd>Ctrl</kbd> + <kbd>S</kbd> — keyboard key
+      <samp>Error: file not found</samp> — sample program output
+      <var>x</var> = <var>y</var> + 2 — mathematical variable
+    </p>
+
+    <!-- Blockquote — pull quote, testimonial, cited text -->
+    <blockquote>
+      This is a blockquote. Used for pull quotes, testimonials,
+      or content cited from another source.
+    </blockquote>
+
+    <!-- pre + code — multi-line code block, preserves whitespace -->
+    <pre><code>function hello() {
+  console.log("Hello World");
+}</code></pre>
+
+    <!-- br: forced line break inside a paragraph (use sparingly) -->
+    <p>Line one.<br>Line two — same paragraph.</p>
+
+    <!-- hr: horizontal dividing line -->
+    <hr>
+
+
+    <!-- ---------------------------------------------------
+         LISTS
+    ---------------------------------------------------- -->
+
+    <!-- ul: unordered (bullets) -->
+    <ul>
+      <li>Item one</li>
+      <li>Item two</li>
+      <li>Nested list:
+        <ul>
+          <li>Sub-item one</li>
+          <li>Sub-item two</li>
+        </ul>
+      </li>
+    </ul>
+
+    <!-- ol: ordered (numbered) -->
+    <ol>
+      <li>First step</li>
+      <li>Second step</li>
+      <li>Third step</li>
+    </ol>
+
+    <!-- ol: start at a custom number -->
+    <ol start="5">
+      <li>Starts at 5</li>
+      <li>Then 6</li>
+    </ol>
+
+    <!-- dl: definition list — key-value pairs, settings, glossaries -->
+    <dl>
+      <dt>Status</dt>
+      <dd>Active</dd>
+
+      <dt>Created</dt>
+      <dd>May 23, 2026</dd>
+
+      <dt>Role</dt>
+      <dd>Administrator</dd>
+    </dl>
+
+
+    <!-- ---------------------------------------------------
+         LINKS
+    ---------------------------------------------------- -->
+
+    <!-- External link -->
+    <a href="https://example.com">External link</a>
+
+    <!-- Open in new tab — rel="noopener noreferrer" is a security best practice -->
+    <a href="https://example.com" target="_blank" rel="noopener noreferrer">Opens in new tab</a>
+
+    <!-- Internal page -->
+    <a href="/users">Internal page</a>
+
+    <!-- Jump to a section on the same page (matches id="forms" below) -->
+    <a href="#forms">Jump to forms section</a>
+
+    <!-- Email — opens mail client -->
+    <a href="mailto:you@example.com">Email us</a>
+
+    <!-- Phone — opens dialer on mobile -->
+    <a href="tel:+15551234567">Call us</a>
+
+    <!-- Download — triggers file download instead of navigation -->
+    <a href="/reports/q3.pdf" download>Download PDF</a>
+
+    <!-- Tooltip on hover -->
+    <a href="/help" title="Opens the help center">Help</a>
+
+
+    <!-- ---------------------------------------------------
+         IMAGES & MEDIA
+    ---------------------------------------------------- -->
+
+    <!-- Basic image — alt is required -->
+    <!-- <img src="photo.jpg" alt="Description of the image"> -->
+
+    <!-- Fixed dimensions -->
+    <!-- <img src="logo.png" alt="Company logo" width="200" height="60"> -->
+
+    <!-- Lazy load — browser only loads when near the viewport -->
+    <img src="photo.jpg" alt="User profile photo" loading="lazy">
+
+    <!-- Decorative image — empty alt tells screen readers to skip it -->
+    <img src="divider.svg" alt="">
+
+    <!-- Figure with caption -->
+    <figure>
+      <img src="chart.png" alt="Q3 Sales Chart">
+      <figcaption>Figure 1 — Q3 Sales Results by Region</figcaption>
+    </figure>
+
+    <!-- Video with controls -->
+    <!-- <video controls width="100%">
+      <source src="video.mp4" type="video/mp4">
+      <source src="video.webm" type="video/webm">
+      Your browser does not support video.
+    </video> -->
+
+    <!-- Autoplaying background video — muted is required for autoplay -->
+    <!-- <video autoplay muted loop playsinline width="100%">
+      <source src="background.mp4" type="video/mp4">
+    </video> -->
+
+    <!-- Audio -->
+    <audio controls>
+      <source src="audio.mp3" type="audio/mpeg">
+      <source src="audio.ogg" type="audio/ogg">
+    </audio>
+
+    <!-- Iframe — embed another page, PDF, Google Map, YouTube -->
+    <!-- <iframe
+      src="https://maps.google.com/maps?q=New+York&output=embed"
+      width="100%"
+      height="400"
+      loading="lazy"
+      title="Google Map of New York">
+    </iframe> -->
+
+    <!-- Inline SVG — scalable vector graphic, no file needed -->
+    <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="40" fill="#3b82f6"/>
+      <text x="50" y="55" text-anchor="middle" fill="white" font-size="14">SVG</text>
+    </svg>
+
+
+    <!-- ---------------------------------------------------
+         TABLE
+         thead = header rows
+         tbody = data rows
+         tfoot = footer rows (totals, counts)
+         th    = header cell
+         td    = data cell
+    ---------------------------------------------------- -->
+
+    <table>
+
+      <!-- Optional title shown above the table -->
+      <caption>User Management — May 2026</caption>
+
+      <!-- Optional: set column widths -->
+      <colgroup>
+        <col style="width:30%">
+        <col style="width:20%">
+        <col style="width:20%">
+        <col style="width:30%">
+      </colgroup>
+
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Role</th>
+          <th scope="col">Status</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>John Smith</td>
+          <td>Admin</td>
+          <td>Active</td>
+          <td>
+            <a href="/users/1/edit">Edit</a> ·
+            <a href="/users/1/delete">Delete</a>
+          </td>
+        </tr>
+        <tr>
+          <td>Jane Doe</td>
+          <td>Editor</td>
+          <td>Active</td>
+          <td>
+            <a href="/users/2/edit">Edit</a> ·
+            <a href="/users/2/delete">Delete</a>
+          </td>
+        </tr>
+
+        <!-- colspan: merge across columns -->
+        <tr>
+          <td colspan="2">Merged across 2 columns</td>
+          <td>Inactive</td>
+          <td>—</td>
+        </tr>
+
+        <!-- rowspan: merge down rows -->
+        <tr>
+          <td rowspan="2">Spans 2 rows</td>
+          <td>Viewer</td>
+          <td>Active</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Viewer</td>
+          <td>Active</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+
+      <!-- Footer — totals, counts, summaries -->
+      <tfoot>
+        <tr>
+          <td colspan="4">5 users total</td>
+        </tr>
+      </tfoot>
+
+    </table>
+
+
+    <!-- ---------------------------------------------------
+         FORMS & INPUTS
+         method="post"  send data in request body (create/update/delete)
+         method="get"   send data in URL (search, filter)
+         action="/url"  where to send the data
+    ---------------------------------------------------- -->
+
+    <section id="forms">
+      <h2>Forms & Inputs</h2>
+
+      <form method="post" action="/submit" id="main-form">
+
+
+        <!-- TEXT INPUT -->
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="John Smith" required>
+
+        <!-- EMAIL -->
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+        <!-- PASSWORD -->
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" minlength="8">
+
+        <!-- PHONE — shows number keyboard on mobile -->
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" placeholder="+1 555 000 0000">
+
+        <!-- URL -->
+        <label for="website">Website</label>
+        <input type="url" id="website" name="website" placeholder="https://example.com">
+
+        <!-- SEARCH -->
+        <label for="search">Search</label>
+        <input type="search" id="search" name="q" placeholder="Search...">
+
+        <!-- NUMBER — integer -->
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" min="0" max="120" step="1">
+
+        <!-- NUMBER — decimal -->
+        <label for="price">Price</label>
+        <input type="number" id="price" name="price" min="0" step="0.01">
+
+        <!-- DATE — calendar picker -->
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob">
+
+        <!-- TIME -->
+        <label for="appt">Appointment Time</label>
+        <input type="time" id="appt" name="appt">
+
+        <!-- DATE + TIME -->
+        <label for="meeting">Meeting</label>
+        <input type="datetime-local" id="meeting" name="meeting">
+
+        <!-- MONTH -->
+        <label for="month">Month</label>
+        <input type="month" id="month" name="month">
+
+        <!-- WEEK -->
+        <label for="week">Week</label>
+        <input type="week" id="week" name="week">
+
+        <!-- COLOR PICKER -->
+        <label for="color">Colour</label>
+        <input type="color" id="color" name="color" value="#3b82f6">
+
+        <!-- RANGE SLIDER -->
+        <label for="range">Priority (0–10)</label>
+        <input type="range" id="range" name="priority" min="0" max="10" step="1" value="5">
+
+        <!-- FILE — single -->
+        <label for="upload">Upload File</label>
+        <input type="file" id="upload" name="upload">
+
+        <!-- FILE — multiple at once -->
+        <label for="multi-upload">Upload Multiple Files</label>
+        <input type="file" id="multi-upload" name="files" multiple>
+
+        <!-- FILE — images only -->
+        <label for="upload-img">Upload Image</label>
+        <input type="file" id="upload-img" name="image" accept="image/*">
+
+        <!-- FILE — specific extensions -->
+        <label for="upload-doc">Upload PDF or Word</label>
+        <input type="file" id="upload-doc" name="doc" accept=".pdf,.docx,.doc">
+
+        <!-- TEXTAREA — multi-line text -->
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes" rows="4" placeholder="Enter notes..."></textarea>
+
+        <!-- SELECT — single choice dropdown -->
+        <label for="role">Role</label>
+        <select id="role" name="role">
+          <option value="">Choose a role...</option>
+          <!-- optgroup: group options with a label -->
+          <optgroup label="Staff">
+            <option value="admin">Admin</option>
+            <option value="editor">Editor</option>
+          </optgroup>
+          <optgroup label="Guests">
+            <option value="viewer">Viewer</option>
+            <option value="guest">Guest</option>
+          </optgroup>
+        </select>
+
+        <!-- SELECT — multiple choices (hold Ctrl/Cmd to pick many) -->
+        <label for="skills">Skills</label>
+        <select id="skills" name="skills" multiple size="4">
+          <option value="python">Python</option>
+          <option value="js">JavaScript</option>
+          <option value="sql">SQL</option>
+          <option value="html">HTML</option>
+        </select>
+
+        <!-- DATALIST — text input with autocomplete suggestions -->
+        <!-- User can still type anything, suggestions are optional -->
+        <label for="city">City</label>
+        <input list="cities" id="city" name="city" placeholder="Type a city...">
+        <datalist id="cities">
+          <option value="New York">
+          <option value="London">
+          <option value="Tokyo">
+          <option value="Sydney">
+          <option value="Paris">
+        </datalist>
+
+        <!-- CHECKBOXES — pick many -->
+        <fieldset>
+          <legend>Notify me by</legend>
+          <label><input type="checkbox" name="notify" value="email" checked> Email</label>
+          <label><input type="checkbox" name="notify" value="sms"> SMS</label>
+          <label><input type="checkbox" name="notify" value="push"> Push notification</label>
+        </fieldset>
+
+        <!-- RADIO BUTTONS — pick exactly one -->
+        <!-- All radios in a group share the same name -->
+        <fieldset>
+          <legend>Plan</legend>
+          <label><input type="radio" name="plan" value="free"> Free</label>
+          <label><input type="radio" name="plan" value="pro" checked> Pro</label>
+          <label><input type="radio" name="plan" value="enterprise"> Enterprise</label>
+        </fieldset>
+
+        <!-- HIDDEN — sends data the user never sees (IDs, tokens, etc.) -->
+        <input type="hidden" name="user_id" value="42">
+        <input type="hidden" name="csrf_token" value="abc123xyz">
+
+        <!-- READONLY — visible and submitted, but not editable -->
+        <label for="created-at">Created At</label>
+        <input type="text" id="created-at" name="created" value="2026-05-23" readonly>
+
+        <!-- DISABLED — greyed out, NOT submitted with the form -->
+        <label for="locked">Locked Field</label>
+        <input type="text" id="locked" value="Cannot edit this" disabled>
+
+        <!-- VALIDATION ATTRIBUTES EXAMPLE -->
+        <!--
+          required                  must be filled before submit
+          minlength="3"             minimum character count
+          maxlength="50"            maximum character count
+          min="0"                   minimum numeric value
+          max="100"                 maximum numeric value
+          step="0.5"                numeric increment
+          pattern="[A-Za-z]+"      regex — letters only
+          title="hint"              message shown when pattern fails
+          placeholder="hint"        ghost text when field is empty
+          value="default"           pre-filled value
+          autofocus                 focus this field on page load
+          autocomplete="off"        disable browser autofill
+          multiple                  allow multiple values (file, email)
+          accept="image/*"          filter allowed file types
+        -->
+        <label for="username">Username (3–20 letters only)</label>
+        <input type="text" id="username" name="username"
+               minlength="3"
+               maxlength="20"
+               pattern="[A-Za-z]+"
+               title="Letters only, 3 to 20 characters"
+               required>
+
+        <!-- BUTTONS -->
+
+        <!-- submit: sends the form -->
+        <button type="submit">Submit</button>
+
+        <!-- reset: clears all fields back to defaults -->
+        <button type="reset">Reset</button>
+
+        <!-- button: does nothing until JS handles it -->
+        <button type="button" onclick="alert('clicked')">Click Me</button>
+
+        <!-- disabled: cannot be clicked -->
+        <button type="button" disabled>Disabled</button>
+
+        <!-- form="id": submits a form even when the button is outside it -->
+        <button type="submit" form="main-form">Submit from outside form</button>
+
+      </form>
+
+      <!-- File upload needs enctype="multipart/form-data" -->
+      <form method="post" action="/upload" enctype="multipart/form-data">
+        <label for="doc">Upload Document</label>
+        <input type="file" id="doc" name="document" accept=".pdf,.docx">
+        <button type="submit">Upload</button>
+      </form>
+
+    </section>
+
+
+    <!-- ---------------------------------------------------
+         INTERACTIVE ELEMENTS — zero JavaScript needed
+    ---------------------------------------------------- -->
+
+    <!-- details + summary: native accordion -->
+    <details>
+      <summary>How does billing work?</summary>
+      <p>You are billed monthly on the date you signed up. Cancel anytime.</p>
+    </details>
+
+    <!-- open: expanded by default -->
+    <details open>
+      <summary>This starts expanded</summary>
+      <p>The open attribute makes it show immediately on load.</p>
+    </details>
+
+    <!-- dialog: native modal popup -->
+    <!-- showModal() opens it with a backdrop, close() closes it -->
+    <dialog id="confirm-modal">
+      <h3>Confirm Delete</h3>
+      <p>Are you sure? This cannot be undone.</p>
+      <button onclick="document.getElementById('confirm-modal').close()">Cancel</button>
+      <button>Confirm</button>
+    </dialog>
+    <button onclick="document.getElementById('confirm-modal').showModal()">Open Modal</button>
+
+    <!-- progress: task completion bar -->
+    <label>Upload progress:
+      <progress value="65" max="100"></progress>
+    </label>
+
+    <!-- progress with no value: indeterminate / spinner -->
+    <label>Loading:
+      <progress></progress>
+    </label>
+
+    <!-- meter: gauge with thresholds (disk usage, ratings, scores) -->
+    <label>Disk usage:
+      <meter value="0.75" min="0" max="1" low="0.3" high="0.8" optimum="0.2">75%</meter>
+    </label>
+
+
+    <!-- ---------------------------------------------------
+         LAYOUT & CONTAINERS
+    ---------------------------------------------------- -->
+
+    <!-- div: generic block container — starts on new line -->
+    <div>
+      <p>div groups block elements together.</p>
+    </div>
+
+    <!-- span: generic inline container — stays in text flow -->
+    <p>Price: <span>$49.00</span> — span styles part of a sentence.</p>
+
+    <!-- article: self-contained item — card, post, result, product -->
+    <article>
+      <header>
+        <h3>Card Title</h3>
+      </header>
+      <p>Content of the card or article goes here.</p>
+      <footer>
+        <small>Posted May 23, 2026</small>
+      </footer>
+    </article>
+
+    <!-- section: themed group of related content with a heading -->
+    <section>
+      <h3>A Section</h3>
+      <p>Use section when content belongs together under one heading.</p>
+    </section>
+
+    <!-- aside: sidebar, tip box, or secondary content -->
+    <aside>
+      <p>Sidebar or callout box content.</p>
+    </aside>
+
+
+    <!-- ---------------------------------------------------
+         SEMANTIC ELEMENTS
+    ---------------------------------------------------- -->
+
+    <!-- address: contact information -->
+    <address>
+      <a href="mailto:hello@example.com">hello@example.com</a><br>
+      123 Main Street, New York, NY
+    </address>
+
+    <!-- search: wraps a search form — screen reader landmark -->
+    <search>
+      <label for="site-search">Search</label>
+      <input type="search" id="site-search" name="q">
+      <button type="button">Go</button>
+    </search>
+
+
+    <!-- ---------------------------------------------------
+         ACCESSIBILITY — aria attributes
+         These help screen readers understand your UI
+    ---------------------------------------------------- -->
+
+    <!-- aria-label: name an element that has no visible text -->
+    <button aria-label="Close dialog">✕</button>
+
+    <!-- aria-expanded: tells screen reader if a panel is open or closed -->
+    <button aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu" hidden>
+      <li><a href="#">Option 1</a></li>
+      <li><a href="#">Option 2</a></li>
+    </ul>
+
+    <!-- aria-live: screen reader announces when content changes -->
+    <!-- polite = waits for user to finish · assertive = interrupts -->
+    <div aria-live="polite" id="status-message">
+      <!-- Update with JS: document.getElementById('status-message').textContent = 'Saved!' -->
+    </div>
+
+    <!-- aria-hidden: hide decorative elements from screen readers -->
+    <span aria-hidden="true">★</span>
+
+    <!-- aria-required: mark required field for screen readers -->
+    <label for="req">Name <span aria-hidden="true">*</span></label>
+    <input type="text" id="req" aria-required="true">
+
+    <!-- aria-describedby: point to an element that explains this input -->
+    <label for="pw2">Password</label>
+    <input type="password" id="pw2" aria-describedby="pw2-hint">
+    <p id="pw2-hint"><small>Must be at least 8 characters.</small></p>
+
+    <!-- aria-invalid: mark a field with a validation error -->
+    <input type="email" aria-invalid="true" value="not-an-email">
+
+    <!-- role: clarify what an element is to screen readers -->
+    <div role="alert">Important message — announced immediately.</div>
+    <div role="status">Saved successfully.</div>
+
+    <!-- tabindex: control keyboard navigation -->
+    <!-- 0  = focusable in normal tab order -->
+    <!-- -1 = focusable by JS only, skipped by tab key -->
+    <div tabindex="0">This div is keyboard focusable</div>
+    <button tabindex="-1">Skipped by tab key</button>
+
+
+    <!-- ---------------------------------------------------
+         DATA ATTRIBUTES
+         Store custom data on any element.
+         Not visible to the user. Readable by JavaScript.
+    ---------------------------------------------------- -->
+
+    <!-- Any name after data- is valid -->
+    <div data-user-id="42"
+         data-role="admin"
+         data-status="active"
+         data-created="2026-05-23">
+      John Smith
+    </div>
+
+    <!-- Great for passing values to JS event handlers -->
+    <button data-action="delete"
+            data-target-id="42"
+            data-confirm="Are you sure?">
+      Delete User
+    </button>
+
+    <!--
+      Read in JavaScript:
+        const el = document.querySelector('[data-user-id]');
+        el.dataset.userId    → "42"
+        el.dataset.role      → "admin"
+        el.dataset.status    → "active"
+
+      Note: data-user-id becomes dataset.userId (hyphen becomes camelCase)
+    -->
+
+
+    <!-- ---------------------------------------------------
+         GLOBAL ATTRIBUTES — work on every element
+    ---------------------------------------------------- -->
+
+    <!--
+      id="name"              unique identifier (one per page)
+                             used by CSS #id, JS getElementById(), anchor links #id
+
+      class="a b"            one or more CSS class names (reusable across elements)
+
+      style="color:red"      inline CSS — use sparingly, prefer external classes
+
+      title="text"           tooltip shown on hover
+
+      hidden                 hides the element (like display:none in CSS)
+
+      tabindex="0"           keyboard tab navigation:
+                               -1 = skip (only focusable via JS)
+                                0 = normal tab order
+                               1+ = explicit order (generally avoid)
+
+      contenteditable="true" user can click and type directly in the element
+
+      draggable="true"       element can be dragged (use with JS drag events)
+
+      spellcheck="true"      enable browser spellcheck on this element
+
+      translate="no"         tell translation tools to leave this text alone
+                             (use on brand names, code, proper nouns)
+
+      lang="fr"              declare the language of this element's content
+
+      dir="rtl"              text direction: ltr (default) or rtl (right-to-left)
+
+      data-*="value"         any custom data attribute (see section above)
+    -->
+
+    <!-- Examples -->
+    <div id="main-section" class="container active" title="Main section tooltip">
+      Element with id, class, and title
+    </div>
+
+    <p hidden>This paragraph is hidden from view</p>
+
+    <div contenteditable="true">Click here to edit this text directly</div>
+
+    <p draggable="true">This paragraph can be dragged</p>
+
+    <p lang="es">Hola mundo — marked as Spanish content</p>
+
+    <p dir="rtl">This text renders right to left</p>
+
+    <p>Use <span translate="no">FastAPI</span> for your backend.</p>
+
+
+    <!-- ---------------------------------------------------
+         INLINE EVENT ATTRIBUTES
+    ---------------------------------------------------- -->
+
+    <!--
+      MOUSE:
+        onclick="fn()"          single click
+        ondblclick="fn()"       double click
+        onmouseover="fn()"      mouse enters element
+        onmouseout="fn()"       mouse leaves element
+        onmousedown="fn()"      mouse button pressed
+        onmouseup="fn()"        mouse button released
+        oncontextmenu="fn()"    right click
+
+      INPUT & FORM:
+        oninput="fn()"          fires on every keystroke (real-time)
+        onchange="fn()"         fires when value changes and field loses focus
+        onfocus="fn()"          element receives focus
+        onblur="fn()"           element loses focus
+        onsubmit="fn()"         form is submitted
+        onreset="fn()"          form is reset
+        onkeydown="fn()"        key is pressed down
+        onkeyup="fn()"          key is released
+
+      PAGE:
+        onload="fn()"           page or element fully loaded
+        onscroll="fn()"         element is scrolled
+        onresize="fn()"         window is resized (use on body)
+
+      DRAG:
+        ondragstart="fn()"      user starts dragging
+        ondragover="fn()"       dragging over a valid drop target
+        ondrop="fn()"           dropped on target
+    -->
+
+    <button onclick="alert('Clicked!')">onclick</button>
+
+    <input type="text"
+           oninput="console.log(this.value)"
+           placeholder="oninput — fires on every keystroke">
+
+    <input type="text"
+           onchange="console.log('changed')"
+           placeholder="onchange — fires after leaving field">
+
+    <select onchange="console.log(this.value)">
+      <option value="a">Option A</option>
+      <option value="b">Option B</option>
+    </select>
+
+    <input type="text"
+           onfocus="console.log('focused')"
+           onblur="console.log('lost focus')"
+           placeholder="onfocus / onblur">
+
+
+  </main>
+
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer>
+    <p>
+      <small>
+        &copy; <time datetime="2026">2026</time> Company Name.
+        <a href="/privacy">Privacy Policy</a> ·
+        <a href="/terms">Terms of Service</a>
+      </small>
+    </p>
+    <address>
+      <a href="mailto:hello@example.com">hello@example.com</a>
+    </address>
+  </footer>
+
+
+  <!-- =====================================================
+       SCRIPTS — at bottom so HTML renders first
+       (or use defer attribute in the head — same result)
+  ====================================================== -->
+
+  <!-- <script src="app.js"></script> -->
+
+  <script>
+    // Your JavaScript goes here
+
+    // Get element by id
+    // const el = document.getElementById('name');
+
+    // Get element by CSS selector
+    // const el = document.querySelector('.card');
+    // const all = document.querySelectorAll('tr');
+
+    // Read data attributes
+    // const btn = document.querySelector('[data-user-id]');
+    // btn.dataset.userId    → "42"
+    // btn.dataset.role      → "admin"
+
+    // Open / close a dialog modal
+    // document.getElementById('confirm-modal').showModal();
+    // document.getElementById('confirm-modal').close();
+
+    // Update an aria-live region (screen reader announces this)
+    // document.getElementById('status-message').textContent = 'Saved!';
+
+    // Show / hide an element
+    // document.getElementById('spinner').hidden = false;
+    // document.getElementById('spinner').hidden = true;
+
+    // Add / remove a CSS class
+    // el.classList.add('active');
+    // el.classList.remove('active');
+    // el.classList.toggle('active');
+  </script>
+
+</body>
+</html>

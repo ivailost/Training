@@ -1,0 +1,147 @@
+/* navbar.css — sidebar styles only, high specificity to override Pico */
+
+nav.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #d0d7de;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center;
+  padding: 12px 0;
+  gap: 4px;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+nav.sidebar * {
+  box-sizing: border-box;
+}
+
+nav.sidebar .nav-logo {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  color: #1f2328;
+}
+
+nav.sidebar .nav-logo svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+nav.sidebar a.nav-item {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #656d76;
+  cursor: pointer;
+  position: relative;
+  text-decoration: none;
+  transition: background 0.12s, color 0.12s;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav.sidebar a.nav-item:hover,
+nav.sidebar a.nav-item.active {
+  background: #f6f8fa;
+  color: #1f2328;
+}
+
+nav.sidebar a.nav-item svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+nav.sidebar .tooltip {
+  position: absolute;
+  left: 52px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #1f2328;
+  color: #ffffff;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.1s;
+  z-index: 1001;
+}
+
+nav.sidebar .tooltip::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-right-color: #1f2328;
+}
+
+nav.sidebar a.nav-item:hover .tooltip {
+  opacity: 1;
+}
+
+nav.sidebar .badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background: #3fb950;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+}
+
+nav.sidebar .divider {
+  width: 24px;
+  height: 1px;
+  background: #d0d7de;
+  margin: 4px 0;
+}
+
+nav.sidebar .spacer {
+  flex: 1;
+}
+
+nav.sidebar .avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ddf4ff;
+  border: 1px solid #54aeff66;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: #0969da;
+  cursor: pointer;
+}
+
+/* Push main content right to clear the fixed sidebar */
+body > main,
+body > .content {
+  margin-left: 72px;
+}
